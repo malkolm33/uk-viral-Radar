@@ -433,6 +433,79 @@ UK Viral Radar's free view shows three products, and the full ranking is availab
     imageUrl: "/blog-cover/fastest-rising-products-uk-2026-11-24",
     chart: {"label":"Week of 24 Nov 2026","tracked":15,"items":[{"name":"Electric Wine Opener","score":55,"change":20,"search":null,"competition":"MEDIUM","price":null,"rising":true},{"name":"Posture Corrector","score":50,"change":10,"search":37,"competition":"MEDIUM","price":null,"rising":true},{"name":"Magnetic Phone Stand","score":22,"change":12,"search":42,"competition":"HIGH","price":null,"rising":true},{"name":"Portable Ice Maker","score":22,"change":-9,"search":-8,"competition":"HIGH","price":null,"rising":false},{"name":"Smart Water Bottle","score":18,"change":-2,"search":-26,"competition":"MEDIUM","price":null,"rising":false},{"name":"Mini Thermal Printer","score":16,"change":0,"search":null,"competition":"MEDIUM","price":null,"rising":false},{"name":"Resistance Bands","score":15,"change":3,"search":12,"competition":"HIGH","price":null,"rising":true},{"name":"Pet Hair Remover","score":13,"change":-3,"search":14,"competition":"HIGH","price":null,"rising":false},{"name":"LED Strip Lights","score":12,"change":0,"search":-20,"competition":"HIGH","price":null,"rising":false},{"name":"Reusable Water Bottle","score":10,"change":1,"search":6,"competition":"HIGH","price":null,"rising":true},{"name":"Neck Massager","score":9,"change":0,"search":-8,"competition":"HIGH","price":null,"rising":false},{"name":"Portable Blender","score":7,"change":-3,"search":8,"competition":"MEDIUM","price":null,"rising":false}]},
   },
+  {
+    title: "Fastest-Rising UK Home Products This Week: 2 Dec 2026",
+    slug: "fastest-rising-products-uk-week-2026-12-02",
+    excerpt:
+      "Four of 12 Home products show a rising signal this week, led by the Portable Ice Maker. Here is what the data says.",
+    content: `Four Home products show a rising signal in the UK this week: the Portable Ice Maker, LED Strip Lights, Posture Corrector and Egg Cooker. The Portable Ice Maker leads with a Viral Score of 28, up 10 points since yesterday. Scores are still modest across the board, so treat this as an early signal of interest rather than proof of demand.
+
+## How the Viral Score and rising signal work
+
+UK Viral Radar tracks 15 products, and the data behind this report lists 12 of them, all in the Home category. Each product gets a Viral Score from 0 to 100. The score combines search growth, Wikipedia page-view growth, YouTube video growth, and eBay UK and Etsy competition, drawn from five data sources.
+
+A product gets a rising signal when its score has risen since yesterday or its UK search interest has grown 20% or more over seven days. Only four of the 12 products meet that bar this week. The other eight are marked stable, including the Mini Thermal Printer, whose score dropped 10 points to 13.
+
+A Viral Score is a measure of rising interest. It does not predict sales, and a high score on a crowded product can still be a poor opportunity. Read the score alongside competition, which is where much of the useful information sits.
+
+## Portable Ice Maker: highest score, high competition
+
+The Portable Ice Maker sits at the top with a score of 28, up 10 since yesterday. Wikipedia page views for the topic are up 100%. YouTube tells a different story, with video growth at -55%, though there are still 118,541 recent videos on the subject.
+
+Competition is rated HIGH. There are 30,720 eBay UK listings and 1,942 Etsy listings. A rising score here means entering a market that is already well supplied. In our interpretation, differentiation is likely to matter more than speed. Bundle contents, UK plug and warranty clarity, or clear photos showing the real output size are the kinds of things that could set a listing apart.
+
+A bulkier appliance can also mean higher shipping and return costs per unit if interest fades, so check your landed cost and consider testing with a small order rather than a large one.
+
+## LED Strip Lights: the biggest daily jump
+
+LED Strip Lights score 24 and gained 12 points since yesterday, the largest single-day rise in the data. Wikipedia growth is 115%, the highest of any product here. YouTube video growth is -37%, but there are 89,724 recent videos, so the topic is far from quiet.
+
+This is also one of the most crowded products in the report. There are 54,003 eBay UK listings, the second-highest eBay count in the data after the Reusable Water Bottle, plus 553 Etsy listings. Competition is HIGH. The gap between the Etsy and eBay counts may hint that this is mostly sold through high-volume marketplaces, but that is only an inference and the data does not confirm it. Either way, an Etsy seller would probably need a clear angle, such as a themed kit or a bundle, rather than a generic strip.
+
+With this much supply, price is likely to be one of the first things buyers compare. If you cannot compete on price, think about what else you can offer.
+
+## Posture Corrector: growth across more sources
+
+The Posture Corrector scores 16, up 8 since yesterday. It is the only rising product in this report with positive YouTube growth, at 42%, alongside Wikipedia growth of 26%. The other three rising products all show falling YouTube video growth, so this one has the more consistent signal across sources.
+
+Competition is MEDIUM, with 7,770 eBay UK listings and 170 Etsy listings. That is a much smaller field than the ice maker or LED strips. The score is lower, but one reading of the numbers is that the balance of interest to competition looks healthier. That is interpretation, not a measured fact. There are 19,382 recent YouTube videos, the smallest content base of the four rising products. That could mean the topic is earlier in its cycle, but the data cannot confirm it.
+
+If you sell in this space, be careful with wording. Describe the product and how it is worn, and avoid health claims you cannot support. In the UK, advertising and listing claims must comply with the CAP Code and with each marketplace's own rules. This matters particularly for posture and massage products, where claims about pain relief or medical benefit can cause problems.
+
+## Egg Cooker: rising score, mixed signals
+
+The Egg Cooker scores 12, up 9 since yesterday, with Wikipedia growth of 95%. It is also the only product in this report with a reported seven-day search growth figure, and it is negative at -12%. YouTube video growth is -76%, the weakest of the four, although there are 85,481 recent videos.
+
+So why the rising signal? Its score went up since yesterday, and that alone triggers the flag. It is a useful reminder that a rising signal can come from a one-day move. With weak search and video numbers, it may be sensible to wait for a few more days of data before committing any stock.
+
+Competition is MEDIUM, with 9,674 eBay UK listings and 389 Etsy listings.
+
+## How the competition rating and seller counts work
+
+Competition in this report is based on total live eBay UK and Etsy listings combined: LOW is under 2,000, MEDIUM is under 20,000, and HIGH is 20,000 or more. That is why the Posture Corrector's 7,770 eBay UK listings and 170 Etsy listings still sit in MEDIUM, because the combined total stays under the 20,000 line. It is a blunt measure, but it is consistent across products.
+
+The data also includes the number of unique sellers among the top 20 eBay listings. For the four rising products this is 19 for the Portable Ice Maker, 17 for LED Strip Lights, 17 for the Posture Corrector and 14 for the Egg Cooker. That figure only describes who appears in the top 20 results. It is not a count of all sellers, and it should not be read as proof that a market is saturated. Use the competition rating for that.
+
+## What the stable products tell you
+
+Some stable products carry useful context. The Neck Massager has Wikipedia growth of 73% but a flat score of 16 and HIGH competition, with 32,012 eBay UK listings. Resistance Bands score 10 with 46,327 eBay UK listings and 2,603 Etsy listings. The Reusable Water Bottle has the biggest listing counts in the data, at 55,279 on eBay UK and 11,861 on Etsy, with a score of just 6. The Smart Water Bottle scores 16 and is stable, but Wikipedia and YouTube growth are both -51%.
+
+The Electric Wine Opener has only 553 recent YouTube videos, far fewer than most of the others, and a score of 11. Low video volume means the topic gets little content attention, which can mean either an overlooked niche or little real interest. The data cannot tell you which.
+
+## How UK sellers can use this week's rising signals
+
+For a UK seller, the practical takeaway is to match your risk to the signal. The Posture Corrector combines a rising score, positive growth on two sources and MEDIUM competition, so it is the one we would research a little further this week. That is not a recommendation to buy, and it is not a prediction of sales. One day of score movement is thin evidence, and the picture could change quickly.
+
+The Portable Ice Maker and LED Strip Lights have stronger score movement but face HIGH competition, so they suit sellers with a clear angle or a sourcing advantage. The Egg Cooker looks like one to watch rather than act on.
+
+Whatever you choose, check live eBay sold listings, your landed cost and your margin before ordering. The free view on UK Viral Radar shows three products, and Pro is £9.99 a month if you want the full list.`,
+    date: "2026-12-02",
+    category: "Trends",
+    status: "published",
+    publishDate: "2026-12-02",
+    imageUrl: "/blog-cover/fastest-rising-products-uk-week-2026-12-02",
+    chart: {"label":"Week of 2 Dec 2026","tracked":15,"items":[{"name":"Portable Ice Maker","score":28,"change":10,"search":null,"competition":"HIGH","price":null,"rising":true},{"name":"LED Strip Lights","score":24,"change":12,"search":null,"competition":"HIGH","price":null,"rising":true},{"name":"Posture Corrector","score":16,"change":8,"search":null,"competition":"MEDIUM","price":null,"rising":true},{"name":"Smart Water Bottle","score":16,"change":0,"search":null,"competition":"MEDIUM","price":null,"rising":false},{"name":"Neck Massager","score":16,"change":0,"search":null,"competition":"HIGH","price":null,"rising":false},{"name":"Mini Thermal Printer","score":13,"change":-10,"search":null,"competition":"MEDIUM","price":null,"rising":false},{"name":"Egg Cooker","score":12,"change":9,"search":-12,"competition":"MEDIUM","price":null,"rising":true},{"name":"Electric Wine Opener","score":11,"change":-1,"search":null,"competition":"MEDIUM","price":null,"rising":false},{"name":"Resistance Bands","score":10,"change":0,"search":null,"competition":"HIGH","price":null,"rising":false},{"name":"Magnetic Phone Stand","score":10,"change":0,"search":null,"competition":"HIGH","price":null,"rising":false},{"name":"Reusable Water Bottle","score":6,"change":-2,"search":null,"competition":"HIGH","price":null,"rising":false},{"name":"Pet Hair Remover","score":6,"change":0,"search":null,"competition":"HIGH","price":null,"rising":false}]},
+  },
 ];
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
