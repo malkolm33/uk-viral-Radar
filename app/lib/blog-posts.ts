@@ -433,6 +433,65 @@ UK Viral Radar's free view shows three products, and the full ranking is availab
     imageUrl: "/blog-cover/fastest-rising-products-uk-2026-11-24",
     chart: {"label":"Week of 24 Nov 2026","tracked":15,"items":[{"name":"Electric Wine Opener","score":55,"change":20,"search":null,"competition":"MEDIUM","price":null,"rising":true},{"name":"Posture Corrector","score":50,"change":10,"search":37,"competition":"MEDIUM","price":null,"rising":true},{"name":"Magnetic Phone Stand","score":22,"change":12,"search":42,"competition":"HIGH","price":null,"rising":true},{"name":"Portable Ice Maker","score":22,"change":-9,"search":-8,"competition":"HIGH","price":null,"rising":false},{"name":"Smart Water Bottle","score":18,"change":-2,"search":-26,"competition":"MEDIUM","price":null,"rising":false},{"name":"Mini Thermal Printer","score":16,"change":0,"search":null,"competition":"MEDIUM","price":null,"rising":false},{"name":"Resistance Bands","score":15,"change":3,"search":12,"competition":"HIGH","price":null,"rising":true},{"name":"Pet Hair Remover","score":13,"change":-3,"search":14,"competition":"HIGH","price":null,"rising":false},{"name":"LED Strip Lights","score":12,"change":0,"search":-20,"competition":"HIGH","price":null,"rising":false},{"name":"Reusable Water Bottle","score":10,"change":1,"search":6,"competition":"HIGH","price":null,"rising":true},{"name":"Neck Massager","score":9,"change":0,"search":-8,"competition":"HIGH","price":null,"rising":false},{"name":"Portable Blender","score":7,"change":-3,"search":8,"competition":"MEDIUM","price":null,"rising":false}]},
   },
+  {
+    title: "Trending Products to Sell in the UK: Week of 8 December 2026",
+    slug: "uk-rising-products-week-2026-12-08",
+    excerpt:
+      "Electric Wine Opener leads this week's UK Viral Radar with a score of 34 and 69% search growth; most other risers are thinner.",
+    content: `The Electric Wine Opener is the clearest riser in the UK this week, with a Viral Score of 34, up 14 points since yesterday, and UK search interest up 69% over seven days. Four other products carry a rising signal, but they are flagged only because their scores ticked up while their search interest is falling, so treat them with more caution.
+
+This report covers the 12 ranked products from the 15 we track, all in the Home category. The Viral Score is a 0-100 signal that combines Google Trends UK search growth, Wikipedia page-view growth, YouTube video growth and eBay UK and Etsy competition. It shows rising interest. It does not predict sales.
+
+## Is the Electric Wine Opener worth watching in the UK?
+
+It is the one product this week with real momentum. It ranks first with a score of 34, well clear of the next product on 23, and several signals agree. Search growth is 69% over seven days, Wikipedia page views are up 24% and YouTube video growth is 26%, with 992 recent videos.
+
+Competition is labelled MEDIUM. That label is only a band based on total live eBay UK and Etsy listings (under 20,000 is MEDIUM), so it is not a verdict on how easy the market is. The product has 4,843 live eBay UK listings and 32 on Etsy. That is a lot fewer than the most crowded products this week, such as Reusable Water Bottle with 57,233 eBay UK listings, but it is still a sizeable marketplace. For a seller, climbing demand alongside a smaller listing count than the big categories is worth watching. The low Etsy count may leave room for a different angle, such as gift-ready packaging, though the data does not tell us whether that would work.
+
+It is also December, so gifting may be part of the picture. That is our reading, not something the data shows. If seasonal interest is driving the climb, it could fade quickly in the new year, so check how the search trend behaves over the next few weeks before committing to stock.
+
+## Is interest rising across the whole list?
+
+No, and this is the most useful context for the week. Of the 12 ranked products, 11 have falling UK search interest over seven days. The Electric Wine Opener is the only one with growth. YouTube video growth is also negative for nine of the 12. In our reading, that makes the wine opener stand out more than its score alone suggests, and it means a rising signal elsewhere in the list deserves a second look before you act on it.
+
+## Why do four products have a rising signal while search is falling?
+
+The Portable Ice Maker, LED Strip Lights, Posture Corrector and Portable Blender all carry a rising signal. The signal fires when a product's score rises since yesterday or its seven-day search growth reaches 20%. None of these four meets the search test: their seven-day search interest is down 21%, 25%, 49% and 13% respectively. They are flagged only because their scores rose by 5, 5, 3 and 5 points.
+
+Our own reading is that a small daily score change can be driven by other inputs, such as Wikipedia views. The Portable Ice Maker has Wikipedia growth of 50%, LED Strip Lights 45% and the Portable Blender 52%. Rising encyclopaedia traffic can mean people are curious, but it is not the same as people searching to buy.
+
+The Portable Ice Maker also has YouTube growth down 63%, even with 101,975 recent videos. A big video count with shrinking growth may mean the content wave has passed its peak. The Posture Corrector is the opposite case: YouTube growth is up 60%, but search is down 49% and Wikipedia is down 21%, so the video activity is not yet showing up as search demand.
+
+## How crowded are the rising products?
+
+The most useful way to read the list is to put the score next to the competition label. The Portable Ice Maker and LED Strip Lights are both rated HIGH. The ice maker has 29,987 eBay UK listings and 1,959 on Etsy, while LED Strip Lights has 53,944 and 541. With falling search and that many listings, a new seller would be entering a crowded market without a search tailwind.
+
+The Posture Corrector (7,759 eBay UK listings, 176 on Etsy) and the Portable Blender (6,300 and 95) are rated MEDIUM. Their scores are lower, at 16 and 9, and their search interest is declining, so they look like products to watch rather than act on. If search growth turns positive, the picture could change quickly while competition is still moderate.
+
+A note on wording: the Posture Corrector and Neck Massager appear here purely as trend and listing data. Nothing in this report implies any health or wellbeing benefit from either product.
+
+## What is going on with the stable products?
+
+Seven products show a stable trend and no rising signal. Smart Water Bottle scores 16 but fell 2 points, with YouTube growth down 61%. Mini Thermal Printer scores 13, down 4 points, with search down 73%, the sharpest fall on the list. Resistance Bands (11), Magnetic Phone Stand (10), Neck Massager (9), Reusable Water Bottle (8) and Pet Hair Remover (6) sit at the bottom.
+
+Most of these are established, crowded lines. Reusable Water Bottle has 57,233 eBay UK listings and 11,496 on Etsy, and Resistance Bands has 46,315 and 2,628. Both are HIGH competition with no clear sign of rising demand, although Resistance Bands has Wikipedia growth of 12%. In our opinion, price and delivery are likely to matter more in mature categories like these, but the data does not test that. A low score is not a reason to ignore them if you already have a supplier edge.
+
+Two low listing counts deserve caution. Mini Thermal Printer has only 46 Etsy listings and Smart Water Bottle has 1,309 eBay UK listings, but both are falling on search or video, so we would not read them as openings.
+
+## How should you use this week's list?
+
+First, separate products with rising search from products with rising scores. Only the Electric Wine Opener has both a strong score and search growth above 20% this week. Second, check the competition label before the score. A rising score on a HIGH competition product tells you less than a modest score on a MEDIUM one.
+
+Third, remember that these figures are a snapshot of interest across five data sources. They do not include your costs, your supplier's lead times or what customers will pay, and a high score is never a promise of a sale. A sensible next step is to track the Electric Wine Opener for a few more days. If search growth holds and its eBay UK listing count stays well below the high-competition products, it earns a closer look at suppliers and margins. If the score slips back, the spike may have been short-lived.
+
+The free view on UK Viral Radar shows three products. The full ranked list, including the details behind each signal, is part of Pro at £9.99 a month.`,
+    date: "2026-12-08",
+    category: "Trends",
+    status: "published",
+    publishDate: "2026-12-08",
+    imageUrl: "/blog-cover/uk-rising-products-week-2026-12-08",
+    chart: {"label":"Week of 8 Dec 2026","tracked":15,"items":[{"name":"Electric Wine Opener","score":34,"change":14,"search":69,"competition":"MEDIUM","price":null,"rising":true},{"name":"Portable Ice Maker","score":23,"change":5,"search":-21,"competition":"HIGH","price":null,"rising":true},{"name":"LED Strip Lights","score":17,"change":5,"search":-25,"competition":"HIGH","price":null,"rising":true},{"name":"Posture Corrector","score":16,"change":3,"search":-49,"competition":"MEDIUM","price":null,"rising":true},{"name":"Smart Water Bottle","score":16,"change":-2,"search":-14,"competition":"MEDIUM","price":null,"rising":false},{"name":"Mini Thermal Printer","score":13,"change":-4,"search":-73,"competition":"MEDIUM","price":null,"rising":false},{"name":"Resistance Bands","score":11,"change":0,"search":-9,"competition":"HIGH","price":null,"rising":false},{"name":"Magnetic Phone Stand","score":10,"change":0,"search":-37,"competition":"HIGH","price":null,"rising":false},{"name":"Portable Blender","score":9,"change":5,"search":-13,"competition":"MEDIUM","price":null,"rising":true},{"name":"Neck Massager","score":9,"change":-1,"search":-9,"competition":"HIGH","price":null,"rising":false},{"name":"Reusable Water Bottle","score":8,"change":-1,"search":-14,"competition":"HIGH","price":null,"rising":false},{"name":"Pet Hair Remover","score":6,"change":-1,"search":-15,"competition":"HIGH","price":null,"rising":false}]},
+  },
 ];
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
