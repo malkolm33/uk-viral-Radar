@@ -13,7 +13,7 @@ export function GET() {
   const lines = [
     `# ${SITE_NAME}`,
     "",
-    "> UK Viral Radar is a UK-focused product trend tracker for dropshippers and e-commerce sellers. It ranks products by a daily Viral Score built from five live data sources: Google Trends (UK search interest), Wikipedia page views, eBay UK listings, Etsy listing volume and YouTube video coverage.",
+    "> UK Viral Radar is a UK-focused product trend tracker for dropshippers and e-commerce sellers. It keeps a hand-picked watchlist of about 40 products and gives each a daily Viral Score built from three measured growth signals: UK search interest (Google Trends), new YouTube videos and Wikipedia page views. eBay UK and Etsy listing counts show how crowded each product is. It has no sales figures or TikTok data.",
     "",
     "Key facts:",
     "- Market: UK-focused (UK Google search and eBay UK; Wikipedia views and Etsy listing counts are global).",
@@ -24,7 +24,7 @@ export function GET() {
     "",
     "## Main pages",
     `- [Home](${SITE_URL}/): What UK Viral Radar is, how the Viral Score works, pricing and FAQ`,
-    `- [Live rankings](${SITE_URL}/dashboard): Today's ranked list of trending UK products with Viral Scores`,
+    `- [Rankings](${SITE_URL}/dashboard): The watchlist ranked by today's Viral Score (refreshed daily)`,
     `- [Compare](${SITE_URL}/compare): How UK Viral Radar compares with other trend research tools on price and UK coverage`,
     `- [Is my product saturated? (free checker)](${SITE_URL}/tools/saturation-checker): Live eBay UK and Etsy listing counts and seller spread for any product`,
     `- [eBay UK vs Etsy UK fee calculator](${SITE_URL}/tools/fee-calculator): Every 2026 eBay UK and Etsy UK seller fee side by side, with profit per sale`,

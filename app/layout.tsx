@@ -17,13 +17,13 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ukviralradar.com"),
-  title: "UK Viral Radar - Spot Trending Products Before Your Competitors",
+  title: "UK Viral Radar - Track Which Products Are Rising in the UK",
   description:
-    "Track trending products in the UK market with live data from Google Trends, Wikipedia, eBay, Etsy and YouTube. Built for UK dropshippers and e-commerce sellers.",
+    "A UK product watchlist re-scored every day from Google Trends, Wikipedia, eBay UK, Etsy and YouTube data. Built for UK dropshippers and e-commerce sellers.",
   openGraph: {
-    title: "UK Viral Radar - Spot Trending Products Before Your Competitors",
+    title: "UK Viral Radar - Track Which Products Are Rising in the UK",
     description:
-      "Track trending products in the UK market with live data from Google Trends, Wikipedia, eBay, Etsy and YouTube. Built for UK dropshippers and e-commerce sellers.",
+      "A UK product watchlist re-scored every day from Google Trends, Wikipedia, eBay UK, Etsy and YouTube data. Built for UK dropshippers and e-commerce sellers.",
     type: "website",
   },
   verification: {

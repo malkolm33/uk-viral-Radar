@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 
-export const alt = "UK Viral Radar - Spot Trending Products Before Your Competitors";
+export const alt = "UK Viral Radar - Track Which Products Are Rising in the UK";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -46,7 +46,7 @@ export default function OpengraphImage() {
           UK Viral Radar
         </div>
         <div style={{ display: "flex", fontSize: 30, color: "#0F766E", marginTop: 18 }}>
-          Spot Trending Products Before Your Competitors
+          Track Which Products Are Rising in the UK
         </div>
       </div>
     ),

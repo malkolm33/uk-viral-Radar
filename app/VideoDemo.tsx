@@ -197,7 +197,7 @@ export default function VideoDemo() {
       <div className={`absolute inset-0 flex flex-col items-center justify-center transition-opacity duration-700 ${scene === "outro" ? "opacity-100" : "opacity-0"}`}>
         <p className="text-base font-extrabold text-white">UK Viral Radar</p>
         <p className="mt-1 text-[11px] font-semibold text-[#38BDF8]">ukviralradar.com</p>
-        <span className="mt-3 rounded-full bg-[#16A34A] px-3 py-1 text-[10px] font-bold text-white">Start free</span>
+        <span className="mt-3 rounded-full bg-[#15803D] px-3 py-1 text-[10px] font-bold text-white">Start free</span>
       </div>
     </div>
   );

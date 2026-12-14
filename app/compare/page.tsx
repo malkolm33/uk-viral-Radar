@@ -5,11 +5,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/compare" },
   title: "UK Viral Radar vs Other Trend Tools - Compare Pricing & Features",
   description:
-    "See how UK Viral Radar compares to typical trend research tools on pricing, UK-specific data coverage and free tier access, before you choose a tool.",
+    "A plain comparison of UK Viral Radar with larger product-research tools: price, size, what the data covers and what it does not.",
   openGraph: {
     title: "UK Viral Radar vs Other Trend Tools - Compare Pricing & Features",
     description:
-      "See how UK Viral Radar compares to typical trend research tools on pricing, UK-specific data coverage and free tier access, before you choose a tool.",
+      "A plain comparison of UK Viral Radar with larger product-research tools: price, size, what the data covers and what it does not.",
     type: "website",
   },
 };
@@ -17,41 +17,46 @@ export const metadata: Metadata = {
 const comparisonRows = [
   {
     feature: "Monthly price",
-    us: "£9.99/mo",
-    others: "$19.90-$89.99/mo",
+    us: "£9.99/mo, VAT included",
+    others: "Usually higher - check each tool's own pricing page",
   },
   {
-    feature: "UK-specific data",
-    us: "Yes",
-    others: "No / Limited",
+    feature: "Size",
+    us: "A hand-picked watchlist of about 40 products",
+    others: "Often databases of thousands or millions of products",
   },
   {
-    feature: "Data sources",
-    us: "5 live sources (Google Trends, Wikipedia, eBay, Etsy, YouTube)",
-    others: "Varies, often global-only and fewer sources",
+    feature: "What the data covers",
+    us: "UK search interest (Google Trends), YouTube and Wikipedia for the score; eBay UK and Etsy listing counts for competition. Refreshed daily.",
+    others: "Often sales estimates, ad libraries and supplier data, which we do not have",
   },
   {
-    feature: "Free tier",
-    us: "Top 3 trending products, live, no card required",
-    others: "Often none, or a short limited-time trial",
+    feature: "UK focus",
+    us: "UK search interest and eBay UK listings are UK data; Wikipedia views and Etsy counts are worldwide",
+    others: "Varies by tool",
+  },
+  {
+    feature: "Free access",
+    us: "Top 3 products, refreshed daily, no card required, plus a 7-day Pro trial without a card",
+    others: "Often a short trial; terms vary",
   },
 ];
 
 const whyUsPoints = [
   {
-    title: "Built only for the UK market",
+    title: "A small UK watchlist",
     description:
-      "Every signal - search interest, marketplace listings, video coverage - is UK data, not a global dataset with the UK buried somewhere inside it.",
+      "We track a short, hand-picked list rather than a huge catalogue, and we show the UK search and eBay UK figures behind every score so you can judge them yourself.",
   },
   {
-    title: "One score, five live sources",
+    title: "One score, three measured signals",
     description:
-      "Google Trends, Wikipedia, eBay, Etsy and YouTube data are combined into a single Viral Score automatically, instead of you checking five separate tools by hand.",
+      "UK search growth, growth in new YouTube videos and Wikipedia page views are combined into one Viral Score, with a penalty when eBay UK is already crowded. No estimated numbers go into it.",
   },
   {
     title: "One simple price",
     description:
-      "£9.99/month, one plan, no tiered upsells or annual-only discounts - so you always know exactly what you're paying for.",
+      "£9.99/month, one plan, cancel any time - and a 7-day trial that needs no card.",
   },
 ];
 
@@ -75,10 +80,9 @@ export default function ComparePage() {
           UK Viral Radar vs Other Trend Research Tools
         </h1>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#64748B] sm:text-base">
-          Most trend research tools are built for a global or US audience first, with UK data bundled
-          in as an afterthought - and priced for agencies rather than individual sellers. UK Viral
-          Radar takes the opposite approach: every signal is UK-specific, and it&apos;s priced for a
-          single UK seller, not a team. Here&apos;s how that plays out in practice.
+          UK Viral Radar is a small, low-cost tool for one job: watching a short list of products for
+          signs of rising UK interest. Larger product-research tools do much more - and cost more.
+          This page sets out plainly what you get here and what you do not.
         </p>
 
         <div className="mt-10 overflow-x-auto rounded-lg border border-[#E4E7EC] bg-white">
@@ -92,7 +96,7 @@ export default function ComparePage() {
                   UK Viral Radar
                 </th>
                 <th scope="col" className="px-5 py-3 font-semibold text-[#64748B]">
-                  Typical Alternatives
+                  Larger research tools
                 </th>
               </tr>
             </thead>
@@ -112,7 +116,7 @@ export default function ComparePage() {
 
         <section className="mt-14">
           <h2 className="text-xl font-bold tracking-tight text-[#0F172A] sm:text-2xl">
-            Why UK sellers choose us
+            What is different
           </h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             {whyUsPoints.map((point) => (
@@ -130,7 +134,7 @@ export default function ComparePage() {
           </h2>
           <Link
             href="/login"
-            className="rounded-full bg-[#16A34A] px-6 py-3 text-sm font-semibold text-white"
+            className="rounded-full bg-[#15803D] px-6 py-3 text-sm font-semibold text-white"
           >
             Try UK Viral Radar Free
           </Link>

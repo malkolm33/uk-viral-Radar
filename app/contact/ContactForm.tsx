@@ -91,7 +91,7 @@ export default function ContactForm() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-md bg-[#16A34A] py-2 text-sm font-medium text-white disabled:opacity-50"
+                className="w-full rounded-md bg-[#15803D] py-2 text-sm font-medium text-white disabled:opacity-50"
               >
                 {loading ? "Sending..." : "Send message"}
               </button>

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import StatusIndicator from "./StatusIndicator";
 const WHATSAPP_NUMBER = "447807868447"; // TODO: add your number with country code, no spaces, e.g. 447911123456
-import VideoSection from "./VideoSection";
 import Testimonials from "./Testimonials";
 import type { Metadata } from "next";
 import { organizationSchema, websiteSchema, jsonLd } from "./lib/site";
@@ -14,24 +13,24 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ukviralradar.com"),
-  title: "UK Viral Radar - Spot Trending Products Before Your Competitors",
+  title: "UK Viral Radar - Track Which Products Are Rising in the UK",
   description:
-    "Track trending products in the UK market with live data from Google Trends, Wikipedia, eBay, Etsy and YouTube. Built for UK dropshippers and e-commerce sellers.",
+    "A UK product watchlist re-scored every day from Google Trends, Wikipedia, eBay UK, Etsy and YouTube data. Built for UK dropshippers and e-commerce sellers.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "UK Viral Radar - Spot Trending Products Before Your Competitors",
+    title: "UK Viral Radar - Track Which Products Are Rising in the UK",
     description:
-      "Track trending products in the UK market with live data from Google Trends, Wikipedia, eBay, Etsy and YouTube. Built for UK dropshippers and e-commerce sellers.",
+      "A UK product watchlist re-scored every day from Google Trends, Wikipedia, eBay UK, Etsy and YouTube data. Built for UK dropshippers and e-commerce sellers.",
     type: "website",
     url: "https://ukviralradar.com",
   },
   twitter: {
     card: "summary_large_image",
-    title: "UK Viral Radar - Spot Trending Products Before Your Competitors",
+    title: "UK Viral Radar - Track Which Products Are Rising in the UK",
     description:
-      "Track trending products in the UK market with live data from Google Trends, Wikipedia, eBay, Etsy and YouTube. Built for UK dropshippers and e-commerce sellers.",
+      "A UK product watchlist re-scored every day from Google Trends, Wikipedia, eBay UK, Etsy and YouTube data. Built for UK dropshippers and e-commerce sellers.",
   },
 };
 
@@ -44,7 +43,7 @@ const softwareApplicationSchema = {
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",
   description:
-    "Track trending products in the UK market with live data from Google Trends, Wikipedia, eBay, Etsy and YouTube. Built for UK dropshippers and e-commerce sellers.",
+    "A UK product watchlist re-scored every day from Google Trends, Wikipedia, eBay UK, Etsy and YouTube data. Built for UK dropshippers and e-commerce sellers.",
   offers: {
     "@type": "Offer",
     price: "9.99",
@@ -55,23 +54,23 @@ const softwareApplicationSchema = {
 const dataSources = [
   {
     name: "Google Trends",
-    description: "Search interest over the last 7 days, so you catch demand while it's still climbing.",
+    description: "UK search interest over the last 7 days. It counts for half of the Viral Score.",
   },
   {
     name: "Wikipedia",
-    description: "Page-view spikes that often show up before a product goes mainstream.",
+    description: "Change in page views across the week (English Wikipedia, worldwide). 20% of the score.",
   },
   {
     name: "eBay",
-    description: "Live UK listing counts and seller spread, so you know how crowded a niche already is.",
+    description: "UK listing counts and seller spread, so you can see how crowded a product already is.",
   },
   {
     name: "Etsy",
-    description: "Listing volume from independent sellers, a useful early-adopter signal.",
+    description: "Listing volume from independent sellers (worldwide), shown as a competition figure.",
   },
   {
     name: "YouTube",
-    description: "Growth in recent video coverage - a strong leading indicator for what's about to trend.",
+    description: "Week-on-week change in new videos about the product (YouTube's own estimate). 30% of the score.",
   },
 ];
 
@@ -156,11 +155,10 @@ const DATA_SOURCE_VISUALS: Record<string, { Icon: () => React.JSX.Element; bg: s
 // Same thresholds as the dashboard cards (ProductGrid.tsx), so the homepage
 // never shows a kinder label than the product page does.
 function scoreLabel(score: number) {
-  if (score >= 85) return { label: "Early Winner", color: "#16A34A" };
-  if (score >= 75) return { label: "Strong", color: "#16A34A" };
-  if (score >= 60) return { label: "Rising", color: "#2563EB" };
-  if (score >= 40) return { label: "Watching", color: "#D97706" };
-  return { label: "Weak", color: "#64748B" };
+  if (score >= 75) return { label: "Breakout", color: "#15803D" };
+  if (score >= 50) return { label: "Rising", color: "#1D4ED8" };
+  if (score >= 25) return { label: "Early signs", color: "#B45309" };
+  return { label: "Quiet this week", color: "#64748B" };
 }
 
 function signed(v: number) {
@@ -198,7 +196,7 @@ function DashboardPreview({ preview }: { preview: LivePreview | null }) {
   }
 
   const updated = new Date(preview.updatedAt).toLocaleDateString("en-GB", { timeZone: "Europe/London", day: "numeric", month: "short", year: "numeric" });
-  const noBreakout = preview.products.every((p) => p.score < 40);
+  const noBreakout = preview.products.every((p) => p.score < 25);
 
   return frame(
     <div className="space-y-2.5 bg-[#F7F8FA] p-4">
@@ -252,7 +250,7 @@ function DashboardPreview({ preview }: { preview: LivePreview | null }) {
         );
       })}
       <p className="text-[10px] leading-relaxed text-[#64748B]">
-        {noBreakout ? "No breakout this week - these are the strongest movers on our UK watchlist. " : ""}
+        {noBreakout ? "A quiet week: nothing on the watchlist is rising strongly. These are the three highest scores. " : ""}
         Growth is the change over the last 7 days.
       </p>
     </div>
@@ -260,28 +258,28 @@ function DashboardPreview({ preview }: { preview: LivePreview | null }) {
 }
 
 const freeFeatures = [
-  "Top 3 trending products, updated live",
+  "Top 3 products, refreshed daily",
   "Viral Score for each product",
   "Search growth and competition snapshot",
 ];
 
 const proFeatures = [
   "Full ranked list of every tracked product",
-  "Live Google Trends, Wikipedia, eBay, Etsy and YouTube data",
+  "Google Trends, Wikipedia, eBay UK, Etsy and YouTube data for every product",
   "eBay and Etsy competition counts and seller spread",
-  "New products added as they start trending",
+  "Every category: Home, Electronics, Fitness, Beauty and Kitchen",
 ];
 
 const faqs = [
   {
     question: "How does the Viral Score work?",
     answer:
-      "Each product gets a single 0-100 score built from live search growth, social and creator momentum, and a competition penalty from current marketplace listings - so you can compare opportunities at a glance instead of checking five different tools.",
+      "Each product gets a single 0-100 score built only from measured data: UK search growth over the last 7 days counts for half, growth in recent YouTube videos and Wikipedia page views make up the rest, and points are taken off when eBay UK is already crowded with listings. No estimates or hand-entered numbers go into the score. A low score simply means the product is not rising right now.",
   },
   {
     question: "Which data sources do you use?",
     answer:
-      "Google Trends and Wikipedia for demand and interest growth, eBay and Etsy for live UK listing counts and pricing, and YouTube for recent video coverage - all combined automatically into the Viral Score.",
+      "Google Trends (UK) and Wikipedia for demand and interest growth, eBay UK and Etsy for listing counts that show how crowded a product is, and YouTube for recent video coverage. We do not have sales figures or TikTok data.",
   },
   {
     question: "Can I cancel anytime?",
@@ -295,17 +293,17 @@ const faqs = [
   },
   {
     question: "Do you support PayPal?",
-    answer: "Yes. You can subscribe with either PayPal or a card via Stripe - whichever you prefer.",
+    answer: "Yes. A PayPal payment buys one month of Pro and does not renew by itself. If you would rather have an automatic monthly subscription, pay by card via Stripe.",
   },
   {
     question: "How often is data updated?",
     answer:
-      "Rankings refresh daily, pulling fresh Google Trends, Wikipedia, eBay, Etsy and YouTube data each time so the list reflects what's trending right now.",
+      "Once a day. The rankings page shows when the data was last refreshed.",
   },
   {
     question: "Is this only for UK sellers?",
     answer:
-      "The radar is tuned for the UK market - GBP pricing, UK marketplace data and UK-relevant trends - which makes it most useful for sellers targeting UK customers.",
+      "It is built for sellers targeting UK customers: search interest comes from Google Trends for the UK, listings from eBay UK, and prices are in pounds. Wikipedia views and Etsy listing counts are worldwide figures.",
   },
 ];
 
@@ -439,7 +437,7 @@ export default async function LandingPage() {
             </Link>
             <Link
               href="/login?mode=signup"
-              className="rounded-full bg-[#16A34A] px-3 py-1.5 text-xs font-medium text-white"
+              className="rounded-full bg-[#15803D] px-3 py-1.5 text-xs font-medium text-white"
             >
               Free trial
             </Link>
@@ -451,7 +449,7 @@ export default async function LandingPage() {
           <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-10">
             <div className="mx-auto max-w-3xl text-center lg:mx-0 lg:max-w-none lg:text-left">
               <div className="mb-5 inline-flex items-center gap-1.5 rounded-full border border-[#E4E7EC] bg-white px-3 py-1 text-xs font-medium text-[#64748B]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#16A34A]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#15803D]" />
                 Built exclusively for UK dropshippers and e-commerce sellers
               </div>
               <h1 className="text-4xl font-bold tracking-tight text-[#0F172A] sm:text-5xl">
@@ -465,7 +463,7 @@ export default async function LandingPage() {
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
                 <Link
                   href="/login?mode=signup"
-                  className="rounded-full bg-[#16A34A] px-6 py-3 text-sm font-semibold text-white"
+                  className="rounded-full bg-[#15803D] px-6 py-3 text-sm font-semibold text-white"
                 >
                   Start 7-day free trial
                 </Link>
@@ -487,7 +485,6 @@ export default async function LandingPage() {
           </div>
         </section>
 
-        <VideoSection />
         <Testimonials />
 
         {/* Pricing */}
@@ -496,7 +493,7 @@ export default async function LandingPage() {
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">How it works</h2>
             <p className="mt-3 text-sm text-[#64748B] sm:text-base">
-              One Viral Score, built from five live signals updated every day.
+              One Viral Score from three growth signals, with eBay UK and Etsy counts for competition. Refreshed daily.
             </p>
           </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
@@ -550,7 +547,7 @@ export default async function LandingPage() {
               </Link>
             </div>
             <div className="relative z-10 rounded-lg border-2 border-[#16A34A] bg-white p-8 shadow-xl sm:scale-105">
-              <div className="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#16A34A] px-4 py-1 text-[11px] font-semibold uppercase tracking-wide text-white shadow-sm">
+              <div className="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#15803D] px-4 py-1 text-[11px] font-semibold uppercase tracking-wide text-white shadow-sm">
                 Most Popular
               </div>
               <h3 className="text-sm font-semibold text-[#64748B]">Pro</h3>
@@ -567,7 +564,7 @@ export default async function LandingPage() {
               </ul>
               <Link
                 href="/login?mode=signup"
-                className="mt-8 block rounded-md bg-[#16A34A] py-2.5 text-center text-sm font-semibold text-white"
+                className="mt-8 block rounded-md bg-[#15803D] py-2.5 text-center text-sm font-semibold text-white"
               >
                 Start 7-day free trial
               </Link>
@@ -577,28 +574,10 @@ export default async function LandingPage() {
             </div>
           </div>
 
-          <div className="mx-auto mt-8 max-w-3xl rounded-lg border border-[#16A34A]/30 bg-[#16A34A]/5 p-6 sm:p-8">
-            <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-center sm:gap-12">
-              <div className="text-center">
-                <p className="text-xs font-medium uppercase tracking-wide text-[#64748B]">Other tools</p>
-                <p className="mt-2 text-2xl font-bold text-[#64748B] line-through decoration-2">
-                  $19.90-$89.99<span className="text-sm font-medium">/mo</span>
-                </p>
-              </div>
-              <div className="text-2xl text-[#16A34A]">→</div>
-              <div className="text-center">
-                <p className="text-xs font-semibold uppercase tracking-wide text-[#16A34A]">UK Viral Radar</p>
-                <p className="mt-2 text-3xl font-bold text-[#0F172A]">
-                  £9.99<span className="text-base font-medium text-[#64748B]">/mo</span>
-                </p>
-              </div>
-            </div>
-            <p className="mx-auto mt-6 max-w-xl text-center text-sm text-[#64748B]">
-              Most trend-spotting tools charge $19.90-$89.99/mo for broad, global data most UK sellers
-              never use. We focus on the UK market only, so you get sharper signals for a fraction of
-              the price.
-            </p>
-          </div>
+          <p className="mx-auto mt-8 max-w-xl text-center text-sm text-[#64748B]">
+            Larger product-research tools cover far more products and cost more. UK Viral Radar is a
+            small UK watchlist at £9.99/month. <Link href="/compare" className="font-medium text-[#15803D] underline">See what is different</Link>.
+          </p>
         </section>
 
         <div className="py-8">

@@ -7,36 +7,30 @@ import TrialButton from "./TrialButton";
 
 const CATEGORIES = ["All", "Home", "Electronics", "Fitness", "Beauty", "Kitchen"];
 
-const CATEGORY_CONTENT: Record<string, { title: string; text: string; image: string }> = {
+const CATEGORY_CONTENT: Record<string, { title: string; text: string }> = {
   All: {
-    title: "UK Trending Products, Updated Daily",
-    text: "UK Viral Radar combines five live data sources - Google Trends, Wikipedia, eBay, Etsy and YouTube - into a single Viral Score, updated every day. Instead of manually checking search volume, marketplace listings and social buzz across separate tools, you get one ranked list built specifically for the UK market. Every signal here reflects real UK demand: UK search interest, UK eBay listings and pricing, and UK-relevant video coverage - not global trends that may not translate to British buyers. Whether you're sourcing for a dropshipping store or looking for the next product to add to your range, this daily-updated radar gives you an early, UK-specific signal before a product becomes obvious to everyone else.",
-    image: "https://picsum.photos/seed/uk-viral-radar-trending/600/400",
+    title: "UK Product Watchlist, Refreshed Daily",
+    text: "UK Viral Radar tracks a hand-picked watchlist of products and re-scores each one every day from UK search growth, growth in new YouTube videos and Wikipedia page views, with eBay UK and Etsy listing counts to show how crowded each product is. UK search interest and eBay UK listings are UK data; Wikipedia views and Etsy counts are worldwide. A score describes momentum in the current week only - it is not a sales forecast.",
   },
   Home: {
-    title: "Home & Living Products Trending in the UK",
-    text: "Home and living products are among the steadiest categories on UK Viral Radar, and a lot of that demand comes from renters and students who need to decorate and organise without making permanent changes to a property they don't own. Adhesive shelving, removable wallpaper, tension rods and command-style hooks let people personalise a flat or student room while staying deposit-safe - a real concern for the UK's large renting population. TikTok's #TikTokMadeMeBuyIt trend has been a major driver here, turning clever, low-cost home fixes into viral must-haves almost overnight. Products that solve a small everyday annoyance, install in minutes and leave no marks tend to perform especially well, and they often show up first as fast-growing search terms before marketplace listings catch up. Pinterest often surfaces these trends 30-90 days before they peak on Google - worth checking directly on product cards below.",
-    image: "https://picsum.photos/seed/uk-home-living-category/600/400",
+    title: "Home & Living Watchlist",
+    text: "Home and living products on the watchlist. Check the listing counts on each card to see how crowded a product already is before you source it.",
   },
   Electronics: {
-    title: "Trending Electronics & Tech Accessories in the UK",
-    text: "Electronics and tech accessories remain one of the most consistently in-demand categories for UK shoppers, from smart home devices to phone accessories and wireless earbuds. What makes this category especially interesting for dropshippers is how quickly a product with a genuine \"wow factor\" - something visually impressive or clever enough to demonstrate in a short video - can spread across TikTok and drive a sudden spike in UK search interest and marketplace listings. These spikes often show up in Google Trends and YouTube data days or weeks before a product becomes mainstream, which is exactly the kind of early signal this radar is built to catch. Watch for consistent search growth alongside rising eBay competition - that combination usually means a trend is just getting started.",
-    image: "https://picsum.photos/seed/uk-electronics-category/600/400",
+    title: "Electronics & Accessories Watchlist",
+    text: "Phone accessories, smart-home devices and small gadgets on the watchlist. Compare search growth with the number of eBay UK listings before deciding. Electrical items sold in the UK must meet UK product safety requirements.",
   },
   Fitness: {
-    title: "Home Fitness Gear for UK Flats and Small Spaces",
-    text: "Fitness products behave differently in the UK than in markets with larger homes: compact, space-saving gear consistently outperforms bulky equipment. Resistance bands, foldable yoga mats and adjustable dumbbells suit the UK's smaller flats and houses, and unlike seasonal fitness spikes tied to New Year's resolutions, demand for these compact essentials tends to hold steady across the year rather than crashing after January. That makes home fitness a category worth tracking continuously rather than only at the start of the year. Look for products that fold flat, stack easily or serve more than one purpose - they tend to have broader appeal to UK buyers working out in limited space, and they show up repeatedly across our eBay and Etsy listing data.",
-    image: "https://picsum.photos/seed/uk-fitness-category/600/400",
+    title: "Fitness & Wellbeing Watchlist",
+    text: "Home fitness and wellbeing products on the watchlist. If you list health-related items, check the product safety rules that apply and avoid medical claims in your listings.",
   },
   Beauty: {
-    title: "Clean Beauty and Skincare Trends in the UK",
-    text: "The UK beauty and skincare market has been growing strongly, with industry estimates putting annual growth above 5% - and two trends are driving much of that momentum. The first is \"clean beauty\": UK shoppers are increasingly checking ingredient lists and favouring simpler, more transparent formulations. The second is \"dupe culture\" - the search for affordable alternatives to expensive, prestige skincare and makeup brands that deliver similar results at a fraction of the price. Products that tap into either trend, especially ones with visible before-and-after results, tend to build momentum quickly through search interest and video coverage before wider competition catches on. Keep an eye on rising Wikipedia and search growth here - beauty trends often move fast. Pinterest often surfaces these trends 30-90 days before they peak on Google - worth checking directly on product cards below.",
-    image: "https://picsum.photos/seed/uk-beauty-category/600/400",
+    title: "Beauty & Personal Care Watchlist",
+    text: "Beauty and personal-care products on the watchlist. Cosmetics sold in the UK have their own safety and labelling rules, so check them before you list.",
   },
   Kitchen: {
-    title: "Smart Kitchen Gadgets Driving UK Sales",
-    text: "Rising energy costs in the UK have pushed many households toward kitchen gadgets that promise to save money as well as time, and air fryers are the clearest example - they cook faster and use a fraction of the energy of a traditional oven, which has kept demand strong well beyond the initial hype cycle. The same logic extends to other practical kitchen gadgets: multi-use tools, small efficient appliances and gadgets that solve a specific everyday annoyance tend to perform well with UK buyers who are increasingly price- and energy-conscious. These products often show steadier, less volatile search growth compared to more impulse-driven categories, making them a reliable one to track for consistent, lower-risk trending opportunities. Pinterest often surfaces these trends 30-90 days before they peak on Google - worth checking directly on product cards below.",
-    image: "https://picsum.photos/seed/uk-kitchen-category/600/400",
+    title: "Kitchen Watchlist",
+    text: "Kitchen gadgets and small appliances on the watchlist. Electrical items must meet UK product safety requirements; check the listing counts on each card to see how crowded a product is.",
   },
 };
 
@@ -91,12 +85,13 @@ function Sparkline({ points, color }: { points: number[]; color: string }) {
   );
 }
 
+// Labels describe momentum in the current week only - not sales and not
+// quality. Same bands as the homepage preview and the About page.
 function getStatusLabel(score: number) {
-  if (score >= 85) return { label: "Early Winner", color: "text-green-400" };
-  if (score >= 75) return { label: "Strong", color: "text-emerald-400" };
-  if (score >= 60) return { label: "Rising", color: "text-blue-400" };
-  if (score >= 40) return { label: "Watching", color: "text-yellow-400" };
-  return { label: "Weak", color: "text-gray-500" };
+  if (score >= 75) return { label: "Breakout", color: "text-green-400" };
+  if (score >= 50) return { label: "Rising", color: "text-blue-400" };
+  if (score >= 25) return { label: "Early signs", color: "text-yellow-400" };
+  return { label: "Quiet this week", color: "text-gray-500" };
 }
 
 // Velocity is the average of the three growth signals (search, YouTube, Wikipedia) -
@@ -171,10 +166,23 @@ function LockedCard({ product, isLoggedIn, email, canStartTrial }: { product: an
         <div className="h-3 w-2/3 rounded bg-[#E4E7EC]" />
         <div className="h-3 w-1/3 rounded bg-[#E4E7EC]" />
         <div className="h-3 w-1/2 rounded bg-[#E4E7EC]" />
+        <div className="h-3 w-2/3 rounded bg-[#E4E7EC]" />
+        <div className="h-3 w-1/2 rounded bg-[#E4E7EC]" />
       </div>
       <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-white/70 px-4 text-center backdrop-blur-sm">
         <div className="rounded-full bg-[#0F172A] px-3 py-1.5 text-xs font-medium text-white">Pro</div>
-        <p className="text-xs text-[#64748B]">Product #{product.rank}{product.category ? ` · ${product.category}` : ""} is in the full Pro list</p>
+        <p className="text-xs font-medium text-[#0F172A]">
+          #{product.rank}{product.category ? ` · ${product.category}` : ""} · name shown on Pro
+        </p>
+        {/* A real band and competition level for this hidden product, so the card is not an empty promise. */}
+        <p className="flex flex-wrap justify-center gap-1.5 text-[11px]">
+          {product.band && (
+            <span className="rounded-full bg-[#F1F5F9] px-2 py-0.5 font-medium text-[#334155]">{product.band}</span>
+          )}
+          {product.competition && product.competition !== "—" && (
+            <span className="rounded-full bg-[#F1F5F9] px-2 py-0.5 font-medium text-[#334155]">{product.competition} competition</span>
+          )}
+        </p>
         {isLoggedIn && email ? (
           canStartTrial ? <TrialButton /> : <UpgradeButton email={email} />
         ) : (
@@ -218,18 +226,6 @@ export default function ProductGrid({ products, isLoggedIn, email, canStartTrial
       </div>
 
       <div className="mb-6 flex flex-col gap-5 rounded-lg border border-[#E4E7EC] bg-[#F7F8FA] p-5 sm:flex-row sm:items-center sm:p-6">
-        <div
-          key={categoryContent.image}
-          className="relative h-40 w-full shrink-0 overflow-hidden rounded-lg shadow-sm sm:h-32 sm:w-48"
-        >
-          <Image
-            src={categoryContent.image}
-            alt={categoryContent.title}
-            fill
-            sizes="(max-width: 640px) 100vw, 192px"
-            className="object-cover"
-          />
-        </div>
         <div>
           <h2 className="text-lg font-semibold text-[#0F172A]">{categoryContent.title}</h2>
           <p className="mt-2 text-sm leading-relaxed text-[#64748B]">{categoryContent.text}</p>
@@ -240,9 +236,11 @@ export default function ProductGrid({ products, isLoggedIn, email, canStartTrial
         <span className="shrink-0">💡</span>
         <p>
           <span className="font-semibold text-[#0F172A]">How to read the Viral Score:</span>{" "}
-          It combines 5 live signals (search trends, Wikipedia interest, eBay/Etsy competition, YouTube activity) into one score.{" "}
-          <span className="font-medium text-[#0F172A]">Early Winner</span> and <span className="font-medium text-[#0F172A]">Strong</span> scores suggest low competition with rising demand — worth investigating first.{" "}
-          The second badge next to it is <span className="font-medium text-[#0F172A]">Velocity</span> — the average growth across search, YouTube and Wikipedia, showing how fast momentum is building right now: 🚀 Accelerating, 📈 Rising, ➡️ Stable, or 📉 Cooling.
+          It is built only from measured data: UK search growth counts most, then growth in YouTube videos and Wikipedia views, minus a penalty when eBay UK is already crowded.{" "}
+          Labels describe momentum in the current week only, not sales:{" "}
+          <span className="font-medium text-[#0F172A]">Breakout</span> (75+), <span className="font-medium text-[#0F172A]">Rising</span> (50-74),{" "}
+          <span className="font-medium text-[#0F172A]">Early signs</span> (25-49) and <span className="font-medium text-[#0F172A]">Quiet this week</span> (below 25).{" "}
+          The second badge is <span className="font-medium text-[#0F172A]">Velocity</span> - the average growth across search, YouTube and Wikipedia: 🚀 Accelerating, 📈 Rising, ➡️ Stable, or 📉 Cooling.
         </p>
       </div>
 
@@ -253,7 +251,7 @@ export default function ProductGrid({ products, isLoggedIn, email, canStartTrial
           }
           const status = getStatusLabel(product.score);
           const velocity = getVelocity(product.searchGrowth, product.youtubeGrowth, product.wikiGrowth);
-          const barColor = product.score >= 60 ? "#16A34A" : product.score >= 40 ? "#D97706" : "#DC2626";
+          const barColor = product.score >= 50 ? "#15803D" : product.score >= 25 ? "#B45309" : "#64748B";
           return (
             <div key={`p-${product.rank}`} className="relative overflow-hidden rounded-lg border border-[#E4E7EC] bg-white">
               <div className="relative h-36 w-full bg-[#F1F5F9]">
@@ -301,7 +299,7 @@ export default function ProductGrid({ products, isLoggedIn, email, canStartTrial
                     <span className={growthClass(product.wikiGrowth)}>{pct(product.wikiGrowth)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>eBay listings (live)</span>
+                    <span>eBay UK listings (daily)</span>
                     <span className="text-[#0F172A]">{num(product.ebayListingCount)}</span>
                   </div>
                   {product.searchKeyword && (
@@ -400,11 +398,11 @@ export default function ProductGrid({ products, isLoggedIn, email, canStartTrial
                     </div>
                   )}
                   <div className="flex justify-between">
-                    <span>Etsy listings (live)</span>
+                    <span>Etsy listings (daily)</span>
                     <span className="text-[#0F172A]">{num(product.etsyListingCount)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>YouTube videos (7d, live)</span>
+                    <span>New YouTube videos (7d, est.)</span>
                     <span className="text-[#0F172A]">{num(product.youtubeVideoCount)}</span>
                   </div>
                   <div className="flex justify-between">

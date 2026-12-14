@@ -61,7 +61,7 @@ export default function UpgradeButton({ email }: { email: string }) {
       <button
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="rounded-full bg-[#16A34A] px-3 py-1.5 text-xs font-medium text-white"
+        className="rounded-full bg-[#15803D] px-3 py-1.5 text-xs font-medium text-white"
       >
         Upgrade - £9.99/mo
       </button>
@@ -96,7 +96,7 @@ export default function UpgradeButton({ email }: { email: string }) {
             <button
               onClick={() => go("card")}
               disabled={!agreed || busy !== ""}
-              className="flex-1 rounded-full bg-[#16A34A] px-3 py-1.5 font-medium text-white disabled:opacity-50"
+              className="flex-1 rounded-full bg-[#15803D] px-3 py-1.5 font-medium text-white disabled:opacity-50"
             >
               {busy === "card" ? "Opening…" : "Pay by card"}
             </button>

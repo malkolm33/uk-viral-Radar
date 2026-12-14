@@ -60,12 +60,10 @@ async function getYouTubeData(keyword) {
       ? await previousResponse.json()
       : { pageInfo: { totalResults: 0 } };
     const previousCount = previousData.pageInfo?.totalResults || 0;
+    // With fewer than 5 videos in the earlier week a percentage is meaningless
+    // (1 -> 3 videos would read "+200%"), so growth is stored as "no data".
     const growth =
-      previousCount === 0
-        ? recentCount > 0
-          ? 100
-          : 0
-        : Math.round(((recentCount - previousCount) / previousCount) * 100);
+      previousCount < 5 ? null : Math.round(((recentCount - previousCount) / previousCount) * 100);
     return { videoCount: recentCount, growth };
   } catch (error) {
     return { videoCount: null, growth: null };
@@ -85,7 +83,7 @@ async function getEbayCompetitionData(keyword) {
   try {
     const clientId = process.env.EBAY_CLIENT_ID;
     const clientSecret = process.env.EBAY_CLIENT_SECRET;
-    if (!clientId || !clientSecret) return { listingCount: 0, avgPrice: null, imageUrl: null, uniqueSellerCount: 0 };
+    if (!clientId || !clientSecret) return { listingCount: null, avgPrice: null, imageUrl: null, uniqueSellerCount: 0 };
     const credentials = Buffer.from(`${clientId}:${clientSecret}`).toString("base64");
     const tokenResponse = await fetch("https://api.ebay.com/identity/v1/oauth2/token", {
       method: "POST",
@@ -95,14 +93,14 @@ async function getEbayCompetitionData(keyword) {
       },
       body: "grant_type=client_credentials&scope=https://api.ebay.com/oauth/api_scope",
     });
-    if (!tokenResponse.ok) return { listingCount: 0, avgPrice: null, imageUrl: null, uniqueSellerCount: 0 };
+    if (!tokenResponse.ok) return { listingCount: null, avgPrice: null, imageUrl: null, uniqueSellerCount: 0 };
     const tokenData = await tokenResponse.json();
     const accessToken = tokenData.access_token;
     const searchResponse = await fetch(
       `https://api.ebay.com/buy/browse/v1/item_summary/search?q=${encodeURIComponent(keyword)}&limit=20`,
       { headers: { Authorization: `Bearer ${accessToken}`, "X-EBAY-C-MARKETPLACE-ID": "EBAY_GB" } }
     );
-    if (!searchResponse.ok) return { listingCount: 0, avgPrice: null, imageUrl: null, uniqueSellerCount: 0 };
+    if (!searchResponse.ok) return { listingCount: null, avgPrice: null, imageUrl: null, uniqueSellerCount: 0 };
     const searchData = await searchResponse.json();
     const items = searchData.itemSummaries || [];
     const listingCount = searchData.total || items.length;
@@ -116,7 +114,7 @@ async function getEbayCompetitionData(keyword) {
     const uniqueSellerCount = new Set(sellerUsernames).size;
     return { listingCount, avgPrice, imageUrl, uniqueSellerCount };
   } catch (error) {
-    return { listingCount: 0, avgPrice: null, imageUrl: null, uniqueSellerCount: 0 };
+    return { listingCount: null, avgPrice: null, imageUrl: null, uniqueSellerCount: 0 };
   }
 }
 
@@ -134,8 +132,12 @@ async function getEtsyData(keyword) {
   }
 }
 
+// Wikipedia page-view growth across the week: the average of the last three
+// days against the average of the first three (single days are too noisy).
+// Returns null ("no data") when there is no article title or the lookup fails.
 async function getWikipediaViews(articleTitle) {
   try {
+    if (!articleTitle || !String(articleTitle).trim()) return null;
     const today = new Date();
     const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
     const formatDate = (d) =>
@@ -144,27 +146,33 @@ async function getWikipediaViews(articleTitle) {
     const end = formatDate(today);
     const url = `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/all-agents/${encodeURIComponent(articleTitle)}/daily/${start}/${end}`;
     const response = await fetch(url);
-    if (!response.ok) return 0;
+    if (!response.ok) return null;
     const data = await response.json();
-    const items = data.items;
-    if (!items || items.length < 2) return 0;
-    const firstViews = items[0].views;
-    const lastViews = items[items.length - 1].views;
-    if (firstViews === 0) return 0;
-    const growth = ((lastViews - firstViews) / firstViews) * 100;
-    return Math.round(growth);
+    const views = (data.items || []).map((item) => item.views).filter((v) => typeof v === "number");
+    if (views.length < 6) return null;
+    const mean = (list) => list.reduce((sum, v) => sum + v, 0) / list.length;
+    const first = mean(views.slice(0, 3));
+    const last = mean(views.slice(-3));
+    if (!first) return null;
+    return Math.round(((last - first) / first) * 100);
   } catch (error) {
-    return 0;
+    return null;
   }
+}
+
+// Same formula as app/lib/score.ts - change both together. Built only from
+// measured signals; the old hand-typed "social growth" and "sales signal"
+// numbers are no longer part of the score.
+function part(growth) {
+  if (typeof growth !== "number" || isNaN(growth)) return 0;
+  return Math.max(0, Math.min(100, growth));
 }
 
 function calculateViralScore(signals) {
   const raw =
-    0.3 * signals.socialGrowth +
-    0.25 * signals.searchGrowth +
-    0.2 * signals.salesSignal +
-    0.15 * signals.adGrowth +
-    0.1 * signals.creatorGrowth -
+    0.5 * part(signals.searchGrowth) +
+    0.3 * part(signals.youtubeGrowth) +
+    0.2 * part(signals.wikiGrowth) -
     signals.competitionPenalty;
   return Math.max(0, Math.min(100, Math.round(raw)));
 }
@@ -179,15 +187,18 @@ async function getSearchData(keyword) {
     const data = JSON.parse(results);
     const timelineData = data.default.timelineData;
     if (!timelineData || timelineData.length === 0) return { growth: null };
-    const points = timelineData.map((d) => d.value[0]);
-    const firstValue = points[0];
-    const lastValue =
-      points[points.length - 1] === 0 && points.length > 1
-        ? points[points.length - 2]
-        : points[points.length - 1];
-    // A zero at either end means Trends has too little UK volume to compare
+    const points = timelineData.map((d) => d.value[0]).filter((v) => typeof v === "number");
+    // A 7-day request comes back hourly (about 168 points). Comparing one hour
+    // with another is mostly noise, so compare the average of the last day
+    // with the average of the first day (or the outer quarters of a shorter
+    // series).
+    const size = points.length >= 48 ? 24 : Math.max(1, Math.floor(points.length / 4));
+    const mean = (list) => list.reduce((sum, v) => sum + v, 0) / list.length;
+    const firstValue = mean(points.slice(0, size));
+    const lastValue = mean(points.slice(-size));
+    // Next to no UK volume at either end means there is nothing to compare
     // (that is what produced "-100%") - store "no data" instead.
-    if (!firstValue || !lastValue) return { growth: null };
+    if (points.length < 4 || firstValue < 1 || lastValue < 1) return { growth: null };
     const growth = Math.round(((lastValue - firstValue) / firstValue) * 100);
     return { growth };
   } catch (error) {
@@ -198,7 +209,7 @@ async function getSearchData(keyword) {
 async function main() {
   const { data: products, error } = await supabase
     .from("products")
-    .select("id, name, search_keyword, wiki_title, social_growth, sales_signal, viral_score");
+    .select("id, name, search_keyword, wiki_title, viral_score");
 
   if (error) {
     console.error("Failed to load products from Supabase:", error.message);
@@ -231,21 +242,22 @@ async function main() {
       const youtubeData =
         idx < YOUTUBE_MAX_PRODUCTS ? await getYouTubeData(product.search_keyword) : { videoCount: null, growth: null };
 
+      // No eBay figure (the lookup failed) = a middle penalty, never the lowest.
       const realCompetitionPenalty =
-        ebayData.listingCount > 5000
-          ? 25
-          : ebayData.listingCount > 1000
-            ? 15
-            : ebayData.listingCount > 100
-              ? 8
-              : 3;
+        typeof ebayData.listingCount !== "number"
+          ? 15
+          : ebayData.listingCount > 5000
+            ? 25
+            : ebayData.listingCount > 1000
+              ? 15
+              : ebayData.listingCount > 100
+                ? 8
+                : 3;
 
       const score = calculateViralScore({
-        socialGrowth: product.social_growth || 0,
-        searchGrowth: Math.max(0, searchData.growth ?? 0),
-        salesSignal: product.sales_signal || 0,
-        adGrowth: Math.max(0, youtubeData.growth ?? 0),
-        creatorGrowth: Math.max(0, wikiGrowth),
+        searchGrowth: searchData.growth,
+        youtubeGrowth: youtubeData.growth,
+        wikiGrowth,
         competitionPenalty: realCompetitionPenalty,
       });
 
@@ -300,7 +312,13 @@ async function main() {
         );
       }
 
-      if (!topProduct || score > topProduct.score) {
+      // Ties are broken by name, the same rule the site uses, so the Daily
+      // Insight never names a product the rankings page keeps locked.
+      if (
+        !topProduct ||
+        score > topProduct.score ||
+        (score === topProduct.score && String(product.name).localeCompare(String(topProduct.name)) < 0)
+      ) {
         topProduct = {
           name: product.name,
           score,
@@ -342,12 +360,13 @@ async function writeDailyInsight(topProduct) {
   // A strong UK search jump on its own (>= +50%) is a standout - the old rule
   // also required YouTube/Wikipedia growth, so it said "no standout risers"
   // on the same page that showed the #1 product at +170% and Accelerating.
+  // "Standout" is only said when the score itself is at least "Rising" (50+).
   const insightText =
-    search > 0 && hasRisingSupportSignal
-      ? `Today's standout is ${name} - UK search interest is up ${search}%, backed by rising YouTube/Wikipedia activity. Viral Score: ${score}/100.`
-      : search >= 50
+    score >= 50 && search > 0 && hasRisingSupportSignal
+      ? `Today's standout is ${name} - UK search interest is up ${search}%, with YouTube or Wikipedia activity also rising. Viral Score: ${score}/100.`
+      : score >= 50 && search >= 50
         ? `Today's standout is ${name} - UK search interest is up ${search}% this week. Viral Score: ${score}/100.`
-        : `No standout risers today - keep an eye on ${name}, currently the highest-scoring product at ${score}/100.`;
+        : `No breakout today. ${name} has the highest Viral Score on the watchlist at ${score}/100.`;
 
   // UTC calendar date, same convention publish-scheduled-posts.mjs uses -
   // avoids timezone edge cases between UK time and the UTC clock this

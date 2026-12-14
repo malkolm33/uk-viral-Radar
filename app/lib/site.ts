@@ -4,7 +4,7 @@
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://ukviralradar.com").replace(/\/$/, "");
 export const SITE_NAME = "UK Viral Radar";
 export const SITE_DESCRIPTION =
-  "Track trending products in the UK market with live data from Google Trends, Wikipedia, eBay, Etsy and YouTube. Built for UK dropshippers and e-commerce sellers.";
+  "A UK product watchlist re-scored every day from Google Trends, Wikipedia, eBay UK, Etsy and YouTube data. Built for UK dropshippers and e-commerce sellers.";
 
 // Only real, live profiles belong here - search engines and AI assistants use
 // this list (schema.org "sameAs") to confirm which accounts are official.

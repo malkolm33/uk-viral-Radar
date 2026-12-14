@@ -1,9 +1,9 @@
-import { createClient } from "@supabase/supabase-js";
+import { createAdminClient } from "./supabase-admin";
 
 // The three highest-scoring products right now, for the homepage preview card.
-// Read from the same "products" table the dashboard uses (already public for
-// the free top 3), with a plain client that does not touch cookies so the
-// homepage can stay cached and be rebuilt once an hour.
+// Read from the same "products" table the dashboard uses, with a client that
+// does not touch cookies so the homepage can stay cached and be rebuilt once
+// an hour.
 //
 // Only search growth, YouTube growth, the score and a LOW/MEDIUM/HIGH
 // competition level are passed on - no raw marketplace listing counts, which
@@ -28,17 +28,18 @@ function competitionLevel(ebay: number | null, etsy: number | null): string {
 }
 
 export async function getLivePreview(): Promise<LivePreview | null> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return null;
+  // Server only (the homepage is a Server Component): uses the service role so
+  // the "products" table does not need to be readable with the public key.
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) return null;
   try {
-    const supabase = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+    const supabase = createAdminClient();
     const { data, error } = await supabase
       .from("products")
       .select("name, viral_score, search_growth, youtube_growth, ebay_listing_count, etsy_listing_count, last_updated")
       .not("viral_score", "is", null)
       .not("last_updated", "is", null)
       .order("viral_score", { ascending: false })
+      .order("name", { ascending: true })
       .limit(3);
     if (error || !data || data.length < 3) return null;
     const times = data.map((p) => new Date(p.last_updated as string).getTime()).filter((t) => !isNaN(t));

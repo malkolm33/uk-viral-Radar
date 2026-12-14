@@ -53,7 +53,7 @@ export default function CookieConsent() {
           <button
             type="button"
             onClick={() => handleChoice("accepted")}
-            className="rounded-full bg-[#16A34A] px-4 py-1.5 text-xs font-medium text-white"
+            className="rounded-full bg-[#15803D] px-4 py-1.5 text-xs font-medium text-white"
           >
             Accept
           </button>

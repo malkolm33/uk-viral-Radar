@@ -45,11 +45,11 @@ export default function ProfitCalculatorPage() {
 
         <div className="mt-10 flex flex-col items-center gap-4 rounded-lg border border-[#16A34A]/30 bg-[#16A34A]/5 p-8 text-center sm:p-10">
           <h2 className="text-lg font-semibold text-[#0F172A] sm:text-xl">
-            Want to find winning products, not just price them?
+            Want to see which products are rising in the UK, not just price them?
           </h2>
           <Link
             href="/login"
-            className="rounded-full bg-[#16A34A] px-6 py-3 text-sm font-semibold text-white"
+            className="rounded-full bg-[#15803D] px-6 py-3 text-sm font-semibold text-white"
           >
             Try UK Viral Radar Free
           </Link>

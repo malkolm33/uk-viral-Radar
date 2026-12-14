@@ -13,6 +13,9 @@ export default function VideoSection() {
         <div className="mx-auto mt-8 aspect-video max-w-sm overflow-hidden rounded-lg border border-[#E4E7EC] bg-[#F7F8FA]">
           <VideoDemo />
         </div>
+        <p className="mt-3 text-xs text-[#64748B]">
+          Illustrative walkthrough: the product and figures in the demo are examples, not live data.
+        </p>
       </div>
     </section>
   );

@@ -1,7 +1,6 @@
 "use client";
 export const dynamic = "force-dynamic";
 import { useEffect, useState } from "react";
-import { createClient } from "../lib/supabase-client";
 import NewsletterAdmin from "./NewsletterAdmin";
 
 
@@ -37,9 +36,14 @@ export default function AdminPage() {
 	});
 
 	async function loadProducts() {
-		const supabase = createClient();
-		const { data } = await supabase.from("products").select("*").order("id", { ascending: false });
-		setProducts(data || []);
+		const res = await fetch("/api/admin/products/list", {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ password: passwordInput }),
+		});
+		const data = await res.json().catch(() => ({}));
+		if (!res.ok) setMessage("Could not load the product list: " + (data.error || res.status));
+		setProducts(data.products || []);
 	}
 
 	useEffect(() => { if (authenticated) loadProducts(); }, [authenticated]);

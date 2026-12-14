@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "../../../lib/supabase-admin";
+import { allowHit } from "../../../lib/request-guard";
 
 // Mirrors the client-side password gate in app/admin/page.tsx. To be clear
 // about what this does and doesn't protect: this string ships inside the
@@ -16,6 +17,9 @@ const isAdmin = (password: unknown) => {
 };
 
 export async function POST(request: NextRequest) {
+  if (!(await allowHit(request, "admin-products", 60, 3600))) {
+    return NextResponse.json({ error: "Too many attempts. Try again later." }, { status: 429 });
+  }
   const body = await request.json();
   const { password, product } = body;
 
@@ -33,6 +37,9 @@ export async function POST(request: NextRequest) {
 }
 
 export async function DELETE(request: NextRequest) {
+  if (!(await allowHit(request, "admin-products", 60, 3600))) {
+    return NextResponse.json({ error: "Too many attempts. Try again later." }, { status: 429 });
+  }
   const body = await request.json();
   const { password, id } = body;
 

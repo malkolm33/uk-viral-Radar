@@ -5,7 +5,7 @@ import { SITE_URL, SITE_NAME, jsonLd } from "../lib/site";
 const TITLE = "About UK Viral Radar - How We Track UK Product Trends";
 const DESCRIPTION =
   "What UK Viral Radar is, who it is for, which data sources it uses and how the daily Viral Score works. Independent UK trend research for online sellers.";
-const UPDATED = "17 November 2026";
+const UPDATED = "14 December 2026";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -20,18 +20,19 @@ const FACTS = [
   { k: "What it is", v: "UK Viral Radar is a UK-focused product trend tracker for dropshippers, eBay and Etsy sellers and small online shops." },
   { k: "Data sources", v: "Google Trends (UK search interest), English Wikipedia page views (global), new YouTube videos, and daily listing counts from eBay UK and Etsy (global listings)." },
   { k: "Update frequency", v: "Product data and the Viral Score are normally refreshed daily." },
-  { k: "Price", v: "The top 3 trending products are free with no card required. Pro, with the full list, costs £9.99 per month." },
+  { k: "Watchlist", v: "About 40 hand-picked products across Home, Electronics, Fitness, Beauty and Kitchen. It is a watchlist, not a full product database, and it has no sales figures or TikTok data." },
+  { k: "Price", v: "The top 3 products are free with no card required. Pro, with the full list, costs £9.99 per month, and new accounts can try it free for 7 days without a card." },
   { k: "Free tools", v: "Saturation checker, eBay UK vs Etsy UK fee calculator and profit calculator - all free, no sign-up." },
   { k: "Market", v: "UK-focused: UK Google search and eBay UK, with prices and tools built for UK sellers." },
   { k: "Independence", v: "UK Viral Radar is independent and not affiliated with, endorsed or sponsored by Google, Wikipedia, YouTube, eBay or Etsy. These names are trademarks of their respective owners. This product uses the Etsy API but is not endorsed or certified by Etsy, Inc." },
-  { k: "Based in", v: "Operated from the United Kingdom." },
+  { k: "Operated by", v: "UK Viral Radar is a trading name of Şükrü Erek (sole trader), 236 Gloucester Road, Bristol, BS7 8NZ, United Kingdom." },
   { k: "Contact", v: "info@ukviralradar.com" },
 ];
 
 const STEPS = [
   { t: "Collect", d: "Every day we pull UK search interest, Wikipedia reading interest, new video coverage on YouTube and marketplace listing counts for each tracked product." },
   { t: "Compare", d: "Each signal is compared with its own recent past, so we measure momentum (is interest rising?) rather than raw popularity." },
-  { t: "Score", d: "Rising signals push the Viral Score (0-100) up; a high eBay UK listing volume pulls it down. A product scores well when interest is growing and competition still looks manageable." },
+  { t: "Score", d: "The Viral Score (0-100) is built only from measured data: UK search growth over 7 days counts for half, growth in recent YouTube videos for 30% and growth in Wikipedia page views for 20%. Each growth figure counts from 0 to 100, so a fall adds nothing and one freak number cannot carry the score. Points are then taken off for eBay UK listing volume: 3 up to 100 listings, 8 up to 1,000, 15 up to 5,000 and 25 above that. A signal with no data counts as zero. Since 14 December 2026 no estimated or hand-entered numbers are used. How growth is measured: search growth compares the average of the last day of the week with the first; Wikipedia compares the last three days with the first three; YouTube compares the number of new videos this week with last week, using the total that YouTube itself estimates. The labels (Breakout 75+, Rising 50-74, Early signs 25-49, Quiet this week below 25) describe momentum in the current week only." },
   { t: "Check", d: "Scores are a starting point, not a guarantee of sales. We show the underlying signals so you can judge them yourself, and our free tools help you check competition and fees before you list." },
 ];
 
@@ -42,7 +43,7 @@ export default function AboutPage() {
     name: TITLE,
     url: `${SITE_URL}/about`,
     description: DESCRIPTION,
-    dateModified: "2026-11-17",
+    dateModified: "2026-12-14",
     inLanguage: "en-GB",
     isPartOf: { "@id": `${SITE_URL}/#website` },
     about: { "@id": `${SITE_URL}/#organization` },
