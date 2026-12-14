@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import CookieConsent from "./CookieConsent";
 import AnalyticsScripts from "./AnalyticsScripts";
 import PageBeacon from "./PageBeacon";
+import SiteFooter from "./SiteFooter";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         {children}
+        <SiteFooter />
         <CookieConsent />
         <Analytics />
         <AnalyticsScripts />
