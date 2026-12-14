@@ -1,6 +1,7 @@
 import Link from "next/link";import Image from "next/image";
 import type { Metadata } from "next";
 import { getVisiblePosts } from "../lib/blog-posts";
+import NewsletterSignup from "../NewsletterSignup";
 import { SITE_URL, SITE_NAME, jsonLd } from "../lib/site";
 
 export const metadata: Metadata = {
@@ -100,6 +101,10 @@ export default function BlogPage() {
               </div>
             </Link>
           ))}
+        </div>
+
+        <div className="mt-10">
+          <NewsletterSignup source="blog" />
         </div>
       </div>
     </main>

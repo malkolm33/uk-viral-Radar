@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createClient } from "../lib/supabase-client";
 import { useRouter } from "next/navigation";
 
@@ -11,6 +11,12 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+
+  // Links such as "Start 7-day free trial" arrive with ?mode=signup so a new
+  // visitor lands on the sign-up form, not the log-in form.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("mode") === "signup") setIsSignUp(true);
+  }, []);
 
   // Forgot-password flow: separate form state so it doesn't clash with the
   // log in / sign up fields above.
@@ -31,7 +37,7 @@ export default function LoginPage() {
       if (error) {
         setError(error.message);
       } else {
-        setError("Check your email to confirm your account, then log in.");
+        setError("Check your email to confirm your account, then log in. Your 7-day free trial starts when you press the trial button on the rankings page.");
       }
     } else {
       const { error } = await supabase.auth.signInWithPassword({ email, password });

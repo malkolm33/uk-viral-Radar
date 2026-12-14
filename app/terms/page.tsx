@@ -17,7 +17,7 @@ export default function TermsOfServicePage() {
 
         <div className="rounded-lg border border-[#E4E7EC] bg-white p-8 sm:p-10">
           <h1 className="text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">Terms of Service</h1>
-          <p className="mt-2 text-sm text-[#64748B]">Last updated: 17 September 2026</p>
+          <p className="mt-2 text-sm text-[#64748B]">Last updated: 14 December 2026</p>
 
           <div className="mt-4 rounded-md border border-[#E4E7EC] bg-[#F7F8FA] p-4 text-xs leading-relaxed text-[#64748B]">
             This is a draft set of terms provided as a general starting point and has not been reviewed by
@@ -54,6 +54,12 @@ export default function TermsOfServicePage() {
                 monthly basis via Stripe or PayPal starting on the date you subscribe. By subscribing, you
                 authorise us to charge your chosen payment method automatically each billing period until
                 you cancel.
+              </p>
+              <p className="mt-2 text-[#64748B]">
+                <strong className="text-[#0F172A]">7-day free trial.</strong> Each account can try Pro free
+                for 7 days. We do not ask for card details to start the trial and nothing is charged when
+                it ends: your account returns to the free version unless you choose to subscribe. The trial
+                is limited to one per account, and we may withdraw it if it is misused.
               </p>
             </section>
 

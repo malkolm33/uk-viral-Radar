@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import UpgradeButton from "./UpgradeButton";
+import TrialButton from "./TrialButton";
 
 const CATEGORIES = ["All", "Home", "Electronics", "Fitness", "Beauty", "Kitchen"];
 
@@ -160,7 +161,7 @@ function growthClass(v: number | null | undefined) {
   return v < 0 ? "text-[#DC2626]" : "text-[#16A34A]";
 }
 
-function LockedCard({ product, isLoggedIn, email }: { product: any; isLoggedIn: boolean; email?: string }) {
+function LockedCard({ product, isLoggedIn, email, canStartTrial }: { product: any; isLoggedIn: boolean; email?: string; canStartTrial: boolean }) {
   return (
     <div className="relative overflow-hidden rounded-lg border border-[#E4E7EC] bg-white">
       <div className="relative h-36 w-full bg-[#F1F5F9]">
@@ -175,16 +176,21 @@ function LockedCard({ product, isLoggedIn, email }: { product: any; isLoggedIn: 
         <div className="rounded-full bg-[#0F172A] px-3 py-1.5 text-xs font-medium text-white">Pro</div>
         <p className="text-xs text-[#64748B]">Product #{product.rank}{product.category ? ` · ${product.category}` : ""} is in the full Pro list</p>
         {isLoggedIn && email ? (
-          <UpgradeButton email={email} />
+          canStartTrial ? <TrialButton /> : <UpgradeButton email={email} />
         ) : (
-          <a href="/login" className="rounded-md bg-[#0F172A] px-4 py-2 text-sm font-medium text-white">Log in to upgrade</a>
+          <>
+            <a href="/login?mode=signup" className="rounded-md bg-[#2563EB] px-4 py-2 text-sm font-medium text-white">Start 7-day free trial</a>
+            <p className="text-[11px] text-[#64748B]">
+              No card needed · <a href="/login" className="underline">Log in</a>
+            </p>
+          </>
         )}
       </div>
     </div>
   );
 }
 
-export default function ProductGrid({ products, isLoggedIn, email }: { products: any[]; isLoggedIn: boolean; email?: string }) {
+export default function ProductGrid({ products, isLoggedIn, email, canStartTrial = false }: { products: any[]; isLoggedIn: boolean; email?: string; canStartTrial?: boolean }) {
   const [selectedCategory, setSelectedCategory] = useState("All");
 
   const filteredProducts =
@@ -243,7 +249,7 @@ export default function ProductGrid({ products, isLoggedIn, email }: { products:
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {filteredProducts.map((product: any) => {
           if (product.locked) {
-            return <LockedCard key={`locked-${product.rank}`} product={product} isLoggedIn={isLoggedIn} email={email} />;
+            return <LockedCard key={`locked-${product.rank}`} product={product} isLoggedIn={isLoggedIn} email={email} canStartTrial={canStartTrial} />;
           }
           const status = getStatusLabel(product.score);
           const velocity = getVelocity(product.searchGrowth, product.youtubeGrowth, product.wikiGrowth);

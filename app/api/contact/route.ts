@@ -1,11 +1,32 @@
-﻿import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "../../lib/supabase-admin";
+import { allowHit, cleanEmail, readSmallJson, sameOrigin } from "../../lib/request-guard";
+
+// One line of plain text: no line breaks (they could inject extra email
+// headers) and a hard length limit.
+function oneLine(value: unknown, max: number): string {
+  if (typeof value !== "string") return "";
+  return value.replace(/[\r\n\t]+/g, " ").trim().slice(0, max);
+}
 
 export async function POST(request: NextRequest) {
-  const { name, email, message } = await request.json();
+  if (!sameOrigin(request)) {
+    return NextResponse.json({ error: "Request not allowed." }, { status: 403 });
+  }
+  const body = await readSmallJson(request, 12000);
+  if (!body) {
+    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+  }
+
+  const name = oneLine(body.name, 100);
+  const email = cleanEmail(body.email);
+  const message = typeof body.message === "string" ? body.message.trim().slice(0, 5000) : "";
 
   if (!name || !email || !message) {
-    return NextResponse.json({ error: "Missing fields" }, { status: 400 });
+    return NextResponse.json({ error: "Please fill in your name, a valid email address and a message." }, { status: 400 });
+  }
+  if (!(await allowHit(request, "contact", 5, 3600))) {
+    return NextResponse.json({ error: "Too many messages. Please try again later or email info@ukviralradar.com." }, { status: 429 });
   }
 
   const supabaseAdmin = createAdminClient();
@@ -14,7 +35,9 @@ export async function POST(request: NextRequest) {
     .insert([{ name, email, message }]);
 
   if (dbError) {
-    return NextResponse.json({ error: dbError.message }, { status: 500 });
+    // Details stay in the server log; the visitor gets a generic message.
+    console.error("Contact form save failed:", dbError.message);
+    return NextResponse.json({ error: "Could not send your message. Please email info@ukviralradar.com." }, { status: 500 });
   }
 
   const resendKey = process.env.RESEND_API_KEY;

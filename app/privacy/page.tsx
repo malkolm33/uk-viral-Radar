@@ -17,7 +17,7 @@ export default function PrivacyPolicyPage() {
 
         <div className="rounded-lg border border-[#E4E7EC] bg-white p-8 sm:p-10">
           <h1 className="text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">Privacy Policy</h1>
-          <p className="mt-2 text-sm text-[#64748B]">Last updated: 17 September 2026</p>
+          <p className="mt-2 text-sm text-[#64748B]">Last updated: 14 December 2026</p>
 
           <div className="mt-4 rounded-md border border-[#E4E7EC] bg-[#F7F8FA] p-4 text-xs leading-relaxed text-[#64748B]">
             This is a draft policy provided as a general starting point and has not been reviewed by a
@@ -162,7 +162,36 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section>
-              <h2 className="text-lg font-semibold text-[#0F172A]">10. Contact Us</h2>
+              <h2 className="text-lg font-semibold text-[#0F172A]">10. Weekly Email and Free Trial</h2>
+              <p className="mt-2 text-[#64748B]">
+                <strong className="text-[#0F172A]">Weekly email.</strong> If you sign up for our weekly
+                email we store your email address, the date you signed up, the page you signed up on and
+                the consent wording you were shown. We use this only to send you the UK Viral Radar weekly
+                email, and we rely on your consent to do so. The list is stored with Supabase, our database
+                provider. Every email we send will contain an unsubscribe link and you can also unsubscribe by emailing
+                info@ukviralradar.com. We keep your address until you unsubscribe; after that we keep only
+                a record that you unsubscribed, so we do not email you again by mistake. Signing up is
+                never a condition of using the Service.
+              </p>
+              <p className="mt-2 text-[#64748B]">
+                <strong className="text-[#0F172A]">Free trial.</strong> When you start the 7-day free trial
+                we record your account and the trial&apos;s start and end dates, so that each account gets
+                one trial. No payment details are collected for the trial.
+              </p>
+              <p className="mt-2 text-[#64748B]">
+                <strong className="text-[#0F172A]">Protecting our forms.</strong> To stop abuse of our
+                sign-up, trial and contact forms we count recent requests using a one-way scrambled
+                (hashed) version of the IP address. We do not store the IP address itself, and these
+                counts are deleted after a few days.
+              </p>
+              <p className="mt-2 text-[#64748B]">
+                You have the right to complain to the Information Commissioner&apos;s Office (ico.org.uk)
+                if you are unhappy with how we use your data.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-lg font-semibold text-[#0F172A]">11. Contact Us</h2>
               <p className="mt-2 text-[#64748B]">
                 If you have any questions about this Privacy Policy or how we handle your data, please get
                 in touch via our{" "}

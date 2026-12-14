@@ -10,6 +10,7 @@ import {
 } from "../../lib/blog-posts";
 import { SITE_URL, SITE_NAME, jsonLd } from "../../lib/site";
 import DataPanel from "./DataPanel";
+import NewsletterSignup from "../../NewsletterSignup";
 import ArticleGuide, { headingId } from "./ArticleGuide";
 
 // Only pre-render posts that aren't pure drafts. A "scheduled" post whose
@@ -211,6 +212,10 @@ export default async function BlogPostPage({
             </div>
           </div>
         )}
+
+        <div className="mt-10">
+          <NewsletterSignup source="post" />
+        </div>
 
         <p className="mt-6 text-center text-xs text-[#64748B]">
           <Link href="/blog" className="hover:text-[#0F172A]">

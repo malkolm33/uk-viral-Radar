@@ -3,6 +3,8 @@ import { createClient } from "../lib/supabase-server";
 import { createAdminClient } from "../lib/supabase-admin";
 import { isProRow } from "../lib/paypal-pro";
 import UpgradeButton from "../UpgradeButton";
+import TrialButton from "../TrialButton";
+import { getTrial } from "../lib/trial";
 import { ManageSubscriptionButton, StripeSuccessNotice } from "../BillingControls";
 import PayPalCaptureHandler from "../PayPalCaptureHandler";
 import ProductGrid from "../ProductGrid";
@@ -192,7 +194,12 @@ export default async function DashboardPage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   const isLoggedIn = !!user;
-  const isPro = isLoggedIn && (await isProUser(user!.email));
+  // "isPaid" = a paying subscriber. "isPro" = can see the full list, which is
+  // a paying subscriber OR an account inside its 7-day free trial.
+  const isPaid = isLoggedIn && (await isProUser(user!.email));
+  const trial = isLoggedIn && !isPaid ? await getTrial(user!.id) : { used: false, active: false, endsAt: null, daysLeft: 0 };
+  const isPro = isPaid || trial.active;
+  const canStartTrial = isLoggedIn && !isPaid && !trial.used;
 
   const { data: dbProducts } = await supabase.from("products").select("*");
 
@@ -336,13 +343,21 @@ export default async function DashboardPage() {
             {isLoggedIn ? (
               <div className="flex items-center gap-2 text-xs text-[#64748B]">
                 <span className="hidden sm:inline">{user!.email}</span>
-                {isPro ? (
+                {isPaid ? (
                   <>
                     <span className="rounded-full bg-[#16A34A]/10 px-3 py-1.5 font-medium text-[#16A34A]">Pro</span>
                     <ManageSubscriptionButton />
                   </>
                 ) : (
-                  <UpgradeButton email={user!.email!} />
+                  <>
+                    {trial.active && (
+                      <span className="rounded-full bg-[#2563EB]/10 px-3 py-1.5 font-medium text-[#1D4ED8]">
+                        Free trial · {trial.daysLeft} {trial.daysLeft === 1 ? "day" : "days"} left
+                      </span>
+                    )}
+                    {canStartTrial && <TrialButton compact />}
+                    <UpgradeButton email={user!.email!} />
+                  </>
                 )}
                 <a href="/logout" className="rounded-full border border-[#E4E7EC] bg-white px-3 py-1.5 font-medium text-[#0F172A]">Log out</a>
               </div>
@@ -352,7 +367,22 @@ export default async function DashboardPage() {
           </div>
         </header>
 
-        {isLoggedIn && <StripeSuccessNotice isPro={isPro} />}
+        {isLoggedIn && <StripeSuccessNotice isPro={isPaid} />}
+
+        {trial.active && (
+          <div role="status" className="mb-6 rounded-lg border-2 border-[#2563EB]/40 bg-[#EFF6FF] p-4 text-sm text-[#0F172A]">
+            You are on the 7-day free trial: the full list is unlocked until{" "}
+            {new Date(trial.endsAt!).toLocaleDateString("en-GB", { timeZone: "Europe/London", day: "numeric", month: "long" })}. No card was taken
+            and nothing will be charged. After that your account goes back to the free top 3 unless you choose Pro
+            (£9.99/month).
+          </div>
+        )}
+        {isLoggedIn && !isPaid && trial.used && !trial.active && (
+          <div role="status" className="mb-6 rounded-lg border-2 border-[#14B8A6] bg-[#F0FDFA] p-4 text-sm text-[#0F172A]">
+            Your 7-day free trial has ended and nothing was charged. The top 3 stay free. To keep the full list,
+            use the Upgrade button (£9.99/month, cancel any time).
+          </div>
+        )}
 
         {dailyInsight?.insight_text && (
           <div className="mb-6 flex items-start gap-3 rounded-lg border border-[#16A34A]/30 bg-[#16A34A]/5 p-4 sm:p-5">
@@ -364,7 +394,7 @@ export default async function DashboardPage() {
           </div>
         )}
 
-        <ProductGrid products={products} isLoggedIn={isLoggedIn} email={user?.email ?? undefined} />
+        <ProductGrid products={products} isLoggedIn={isLoggedIn} email={user?.email ?? undefined} canStartTrial={canStartTrial} />
       </div>
     </main>
   );

@@ -5,6 +5,12 @@ import VideoSection from "./VideoSection";
 import Testimonials from "./Testimonials";
 import type { Metadata } from "next";
 import { organizationSchema, websiteSchema, jsonLd } from "./lib/site";
+import NewsletterSignup from "./NewsletterSignup";
+import { getLivePreview, type LivePreview } from "./lib/live-preview";
+
+// The hero card shows real data from the daily update, so the page is rebuilt
+// at most once an hour instead of being frozen at deploy time.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ukviralradar.com"),
@@ -147,17 +153,25 @@ const DATA_SOURCE_VISUALS: Record<string, { Icon: () => React.JSX.Element; bg: s
   YouTube: { Icon: YouTubeIcon, bg: "#FF0000" },
 };
 
-// Static, illustrative preview of the dashboard for the hero section - not
-// connected to any live data, just a lightweight mockup so visitors can see
-// what the product looks like before signing up.
-const heroPreviewProducts = [
-  { rank: 1, name: "Portable Ice Maker", score: 87, label: "Early Winner", color: "#16A34A" },
-  { rank: 2, name: "LED Strip Lights", score: 76, label: "Strong", color: "#16A34A" },
-  { rank: 3, name: "Collagen Face Serum", score: 52, label: "Watching", color: "#D97706" },
-];
+// Same thresholds as the dashboard cards (ProductGrid.tsx), so the homepage
+// never shows a kinder label than the product page does.
+function scoreLabel(score: number) {
+  if (score >= 85) return { label: "Early Winner", color: "#16A34A" };
+  if (score >= 75) return { label: "Strong", color: "#16A34A" };
+  if (score >= 60) return { label: "Rising", color: "#2563EB" };
+  if (score >= 40) return { label: "Watching", color: "#D97706" };
+  return { label: "Weak", color: "#64748B" };
+}
 
-function DashboardPreview() {
-  return (
+function signed(v: number) {
+  return `${v > 0 ? "+" : ""}${v}%`;
+}
+
+// Hero card: the real top 3 from today's data. If the data cannot be loaded
+// (or is more than a few days old) the card says so and links to the live
+// list - it never falls back to made-up example numbers.
+function DashboardPreview({ preview }: { preview: LivePreview | null }) {
+  const frame = (children: React.ReactNode) => (
     <div className="overflow-hidden rounded-xl border border-[#E4E7EC] bg-white shadow-xl">
       <div className="flex items-center gap-2 border-b border-[#E4E7EC] bg-[#F7F8FA] px-4 py-3">
         <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" />
@@ -167,32 +181,80 @@ function DashboardPreview() {
           ukviralradar.com/dashboard
         </div>
       </div>
-      <div className="space-y-2.5 bg-[#F7F8FA] p-4">
-        {heroPreviewProducts.map((product) => (
-          <div
-            key={product.rank}
-            className="flex items-center justify-between gap-3 rounded-lg border border-[#E4E7EC] bg-white p-3"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#F1F5F9] text-xs font-semibold text-[#64748B]">
-                #{product.rank}
-              </div>
-              <div className="min-w-0">
-                <p className="truncate text-xs font-semibold text-[#0F172A]">{product.name}</p>
-                <p className="text-[10px] text-[#64748B]">
-                  Score: <span className="font-semibold" style={{ color: product.color }}>{product.score}</span>/100
-                </p>
-              </div>
-            </div>
-            <span
-              className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium"
-              style={{ color: product.color, backgroundColor: `${product.color}1A` }}
-            >
-              {product.label}
-            </span>
-          </div>
-        ))}
+      {children}
+    </div>
+  );
+
+  if (!preview) {
+    return frame(
+      <div className="bg-[#F0F9FF] p-6 text-center">
+        <p className="text-sm font-semibold text-[#0F172A]">Today&apos;s rankings are on the live list</p>
+        <p className="mt-2 text-xs text-[#64748B]">The top 3 are free to view, no login needed.</p>
+        <Link href="/dashboard" className="mt-4 inline-block rounded-full bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white">
+          View live rankings
+        </Link>
       </div>
+    );
+  }
+
+  const updated = new Date(preview.updatedAt).toLocaleDateString("en-GB", { timeZone: "Europe/London", day: "numeric", month: "short", year: "numeric" });
+  const noBreakout = preview.products.every((p) => p.score < 40);
+
+  return frame(
+    <div className="space-y-2.5 bg-[#F7F8FA] p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs font-semibold text-[#0F172A]">Latest top 3 on our UK watchlist</p>
+        <p className="rounded-full border border-[#14B8A6] bg-[#F0FDFA] px-2 py-0.5 text-[10px] font-medium text-[#0F766E]">
+          Real data · updated {updated}
+        </p>
+      </div>
+      {preview.products.map((product) => {
+        const status = scoreLabel(product.score);
+        return (
+          <div key={product.rank} className="rounded-lg border border-[#E4E7EC] bg-white p-3">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#F1F5F9] text-xs font-semibold text-[#64748B]">
+                  #{product.rank}
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate text-xs font-semibold text-[#0F172A]">{product.name}</p>
+                  <p className="text-[10px] text-[#64748B]">
+                    Viral Score: <span className="font-semibold" style={{ color: status.color }}>{product.score}</span>/100
+                  </p>
+                </div>
+              </div>
+              <span
+                className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium"
+                style={{ color: status.color, backgroundColor: `${status.color}1A` }}
+              >
+                {status.label}
+              </span>
+            </div>
+            <div className="mt-2 flex flex-wrap gap-1.5 text-[10px]">
+              {product.searchGrowth !== null && (
+                <span className={`rounded-full px-2 py-0.5 font-medium ${product.searchGrowth < 0 ? "bg-[#FEF2F2] text-[#B91C1C]" : "bg-[#EFF6FF] text-[#1D4ED8]"}`}>
+                  UK searches {signed(product.searchGrowth)}
+                </span>
+              )}
+              {product.youtubeGrowth !== null && (
+                <span className={`rounded-full px-2 py-0.5 font-medium ${product.youtubeGrowth < 0 ? "bg-[#FEF2F2] text-[#B91C1C]" : "bg-[#F0FDF4] text-[#15803D]"}`}>
+                  YouTube videos {signed(product.youtubeGrowth)}
+                </span>
+              )}
+              {product.competition && (
+                <span className="rounded-full bg-[#F1F5F9] px-2 py-0.5 font-medium text-[#475569]">
+                  {product.competition} competition
+                </span>
+              )}
+            </div>
+          </div>
+        );
+      })}
+      <p className="text-[10px] leading-relaxed text-[#64748B]">
+        {noBreakout ? "No breakout this week - these are the strongest movers on our UK watchlist. " : ""}
+        Growth is the change over the last 7 days.
+      </p>
     </div>
   );
 }
@@ -225,6 +287,11 @@ const faqs = [
     question: "Can I cancel anytime?",
     answer:
       "Yes. Pro is a monthly subscription with no lock-in - cancel whenever you like and you won't be charged again.",
+  },
+  {
+    question: "Is there a free trial?",
+    answer:
+      "Yes. Every new account can try Pro free for 7 days with no card details. When the trial ends nothing is charged - your account simply goes back to the free top 3 unless you choose to subscribe at £9.99/month. One trial per account.",
   },
   {
     question: "Do you support PayPal?",
@@ -286,7 +353,8 @@ function SocialIcon({ path }: { path: string }) {
   );
 }
 
-export default function LandingPage() {
+export default async function LandingPage() {
+  const preview = await getLivePreview();
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -370,10 +438,10 @@ export default function LandingPage() {
               Log in
             </Link>
             <Link
-              href="/login"
+              href="/login?mode=signup"
               className="rounded-full bg-[#16A34A] px-3 py-1.5 text-xs font-medium text-white"
             >
-              Get Started
+              Free trial
             </Link>
           </nav>
         </header>
@@ -387,20 +455,19 @@ export default function LandingPage() {
                 Built exclusively for UK dropshippers and e-commerce sellers
               </div>
               <h1 className="text-4xl font-bold tracking-tight text-[#0F172A] sm:text-5xl">
-                The trend radar built <span className="text-[#16A34A]">just for the UK market</span>
+                See which products are <span className="text-[#16A34A]">gaining ground in the UK</span>
               </h1>
               <p className="mx-auto mt-5 max-w-xl text-base text-[#64748B] sm:text-lg lg:mx-0">
-                Most trend tools are US-first and treat the UK as an afterthought. We&apos;re not - every
-                signal is UK data: Google Trends, Wikipedia, eBay, Etsy and YouTube, combined into a
-                single Viral Score, so you find winning UK products before your global-focused
-                competitors even notice them.
+                A hand-picked UK product watchlist, re-scored every day from Google Trends, Wikipedia,
+                eBay UK, Etsy and YouTube and combined into one Viral Score. The top 3 are free to
+                view, with no login.
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
                 <Link
-                  href="/login"
+                  href="/login?mode=signup"
                   className="rounded-full bg-[#16A34A] px-6 py-3 text-sm font-semibold text-white"
                 >
-                  Get Started
+                  Start 7-day free trial
                 </Link>
                 <Link
                   href="/dashboard"
@@ -409,10 +476,13 @@ export default function LandingPage() {
                   View live rankings
                 </Link>
               </div>
-              <p className="mt-4 text-xs text-[#64748B]">Free preview available - no credit card required</p>
+              <p className="mt-4 text-xs text-[#64748B]">
+                No card needed. Full list for 7 days, then back to the free top 3 unless you choose Pro at
+                £9.99/month. One trial per account.
+              </p>
             </div>
             <div className="mx-auto w-full max-w-md lg:max-w-none">
-              <DashboardPreview />
+              <DashboardPreview preview={preview} />
             </div>
           </div>
         </section>
@@ -457,7 +527,7 @@ export default function LandingPage() {
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">Simple pricing</h2>
             <p className="mt-3 text-sm text-[#64748B] sm:text-base">
-              Start free, upgrade whenever you&apos;re ready to see the full list.
+              Start free. Try the full list for 7 days without a card, then decide.
             </p>
           </div>
           <div className="mx-auto mt-10 grid max-w-3xl gap-6 sm:grid-cols-2">
@@ -496,11 +566,14 @@ export default function LandingPage() {
                 ))}
               </ul>
               <Link
-                href="/login"
+                href="/login?mode=signup"
                 className="mt-8 block rounded-md bg-[#16A34A] py-2.5 text-center text-sm font-semibold text-white"
               >
-                Get Started
+                Start 7-day free trial
               </Link>
+              <p className="mt-2 text-center text-[11px] text-[#64748B]">
+                No card needed. Nothing is charged when the trial ends.
+              </p>
             </div>
           </div>
 
@@ -527,6 +600,10 @@ export default function LandingPage() {
             </p>
           </div>
         </section>
+
+        <div className="py-8">
+          <NewsletterSignup source="home" />
+        </div>
 
         {/* FAQ */}
         <section id="faq" className="scroll-mt-20 py-16">
