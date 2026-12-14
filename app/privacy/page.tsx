@@ -185,6 +185,16 @@ export default function PrivacyPolicyPage() {
                 counts are deleted after a few days.
               </p>
               <p className="mt-2 text-[#64748B]">
+                <strong className="text-[#0F172A]">Counting visits.</strong> We keep our own daily
+                totals of how many times each page is opened, which website a visit came from, whether
+                the visitor was signed in, and how many times our main buttons are pressed. These are
+                totals only: no cookie is set for this, nothing is stored on your device, and no IP
+                address, account or device detail is saved with a total, so the figures cannot be
+                linked to you. For signed-in accounts we also record the days on which the account
+                opened the rankings page, so we can tell whether the product is being used. We use
+                these figures only to find and fix problems with the Service.
+              </p>
+              <p className="mt-2 text-[#64748B]">
                 You have the right to complain to the Information Commissioner&apos;s Office (ico.org.uk)
                 if you are unhappy with how we use your data.
               </p>

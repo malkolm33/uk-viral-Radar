@@ -4,6 +4,7 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import CookieConsent from "./CookieConsent";
 import AnalyticsScripts from "./AnalyticsScripts";
+import PageBeacon from "./PageBeacon";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <CookieConsent />
         <Analytics />
         <AnalyticsScripts />
+        <PageBeacon />
       </body>
     </html>
   );

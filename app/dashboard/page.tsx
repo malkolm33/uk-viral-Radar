@@ -71,6 +71,19 @@ export default async function DashboardPage() {
   const isPro = isPaid || trial.active;
   const canStartTrial = isLoggedIn && !isPaid && !trial.used;
 
+  // One row per account per day ("opened the rankings page"), so the weekly
+  // audit can tell whether trial and paying accounts actually come back.
+  if (isLoggedIn) {
+    try {
+      const { error: usageError } = await createAdminClient()
+        .from("account_events")
+        .upsert([{ user_id: user!.id, event: "dashboard_viewed", day: new Date().toISOString().slice(0, 10) }], { onConflict: "user_id,event,day", ignoreDuplicates: true });
+      if (usageError) console.error("Usage record failed:", usageError.message);
+    } catch (err) {
+      console.error("Usage record failed:", err);
+    }
+  }
+
   // Read on the server with the service role, so the "products" table does
   // not have to be readable by the public key. Scores come from the daily job
   // (.github/workflows/update-product-data.yml); this page never calls Google
