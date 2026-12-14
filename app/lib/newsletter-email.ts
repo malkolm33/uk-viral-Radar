@@ -64,7 +64,7 @@ ${rows.map(({ p, bits }) => `<table role="presentation" width="100%" cellpadding
 <p style="margin:0;font-size:15px;font-weight:bold;color:#0F172A;">#${p.rank} ${esc(p.name)} <span style="font-weight:normal;color:#64748B;">· Viral Score ${p.score}/100</span></p>
 <p style="margin:6px 0 0 0;font-size:13px;color:#475569;">${esc(bits.join(" · "))}</p>
 </td></tr></table>`).join("\n")}
-<p style="margin:8px 0;font-size:12px;color:#64748B;">Growth is the change over the last 7 days. Scores are signals to investigate, not predictions or advice.</p>
+<p style="margin:8px 0;font-size:12px;color:#64748B;">Growth is week on week: the last 7 days against the 7 before. Scores are signals to investigate, not predictions or advice.</p>
 </td></tr>` : ""}
 <tr><td align="center" style="padding:16px 28px 24px 28px;">
 <a href="${SITE_URL}/dashboard" style="display:inline-block;background:#0F766E;color:#FFFFFF;text-decoration:none;font-size:15px;font-weight:bold;padding:12px 22px;border-radius:999px;">See the live rankings</a>
@@ -84,7 +84,7 @@ ${rows.map(({ p, bits }) => `<table role="presentation" width="100%" cellpadding
     ...paragraphs,
     "",
     ...(rows.length
-      ? [`Latest top 3 on our UK watchlist (updated ${updated}):`, ...rows.map(({ p, bits }) => `#${p.rank} ${p.name} - Viral Score ${p.score}/100 - ${bits.join(", ")}`), "Growth is the change over the last 7 days. Scores are signals to investigate, not predictions or advice.", ""]
+      ? [`Latest top 3 on our UK watchlist (updated ${updated}):`, ...rows.map(({ p, bits }) => `#${p.rank} ${p.name} - Viral Score ${p.score}/100 - ${bits.join(", ")}`), "Growth is week on week: the last 7 days against the 7 before. Scores are signals to investigate, not predictions or advice.", ""]
       : []),
     `Live rankings: ${SITE_URL}/dashboard`,
     "",

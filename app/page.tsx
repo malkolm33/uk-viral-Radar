@@ -54,11 +54,11 @@ const softwareApplicationSchema = {
 const dataSources = [
   {
     name: "Google Trends",
-    description: "UK search interest over the last 7 days. It counts for half of the Viral Score.",
+    description: "UK search interest, the last 7 days against the 7 before. It counts for half of the Viral Score.",
   },
   {
     name: "Wikipedia",
-    description: "Change in page views across the week (English Wikipedia, worldwide). 20% of the score.",
+    description: "Week-on-week change in page views (English Wikipedia, worldwide). 20% of the score.",
   },
   {
     name: "eBay",
@@ -251,7 +251,7 @@ function DashboardPreview({ preview }: { preview: LivePreview | null }) {
       })}
       <p className="text-[10px] leading-relaxed text-[#64748B]">
         {noBreakout ? "A quiet week: nothing on the watchlist is rising strongly. These are the three highest scores. " : ""}
-        Growth is the change over the last 7 days.
+        Growth is week on week: the last 7 days against the 7 before.
       </p>
     </div>
   );
@@ -274,7 +274,7 @@ const faqs = [
   {
     question: "How does the Viral Score work?",
     answer:
-      "Each product gets a single 0-100 score built only from measured data: UK search growth over the last 7 days counts for half, growth in recent YouTube videos and Wikipedia page views make up the rest, and points are taken off when eBay UK is already crowded with listings. No estimates or hand-entered numbers go into the score. A low score simply means the product is not rising right now.",
+      "Each product gets a single 0-100 score built only from measured data: week-on-week UK search growth counts for half, and the change in new YouTube videos and Wikipedia page views makes up the rest. A product with a flat week starts at 25: growth lifts the score, a fall lowers it, and points are taken off when eBay UK is already crowded with listings. No estimates or hand-entered numbers go into the score. A low score simply means the product is not rising right now.",
   },
   {
     question: "Which data sources do you use?",

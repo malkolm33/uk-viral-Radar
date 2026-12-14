@@ -44,8 +44,14 @@ async function getYouTubeData(keyword) {
   try {
     const apiKey = process.env.YOUTUBE_API_KEY;
     if (!apiKey) return { videoCount: null, growth: null };
-    const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-    const recentUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&q=${encodeURIComponent(keyword)}&type=video&regionCode=GB&publishedAfter=${sevenDaysAgo}&maxResults=1&key=${apiKey}`;
+    // Newly uploaded videos take a day or two to show up in YouTube's search
+    // index, which made "this week" look smaller than "last week" for almost
+    // every product. Both windows therefore end 2 days ago: days 2-9 are
+    // compared with days 9-16.
+    const DAY = 24 * 60 * 60 * 1000;
+    const recentEnd = new Date(Date.now() - 2 * DAY).toISOString();
+    const sevenDaysAgo = new Date(Date.now() - 9 * DAY).toISOString();
+    const recentUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&q=${encodeURIComponent(keyword)}&type=video&regionCode=GB&publishedAfter=${sevenDaysAgo}&publishedBefore=${recentEnd}&maxResults=1&key=${apiKey}`;
     const recentResponse = await fetch(recentUrl);
     if (!recentResponse.ok) {
       console.warn(`YouTube API ${recentResponse.status} for "${keyword}" - stored as no data`);
@@ -53,7 +59,7 @@ async function getYouTubeData(keyword) {
     }
     const recentData = await recentResponse.json();
     const recentCount = recentData.pageInfo?.totalResults || 0;
-    const fourteenDaysAgo = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString();
+    const fourteenDaysAgo = new Date(Date.now() - 16 * DAY).toISOString();
     const previousUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&q=${encodeURIComponent(keyword)}&type=video&regionCode=GB&publishedAfter=${fourteenDaysAgo}&publishedBefore=${sevenDaysAgo}&maxResults=1&key=${apiKey}`;
     const previousResponse = await fetch(previousUrl);
     const previousData = previousResponse.ok
@@ -139,7 +145,7 @@ async function getWikipediaViews(articleTitle) {
   try {
     if (!articleTitle || !String(articleTitle).trim()) return null;
     const today = new Date();
-    const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+    const weekAgo = new Date(Date.now() - 16 * 24 * 60 * 60 * 1000);
     const formatDate = (d) =>
       `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
     const start = formatDate(weekAgo);
@@ -149,10 +155,12 @@ async function getWikipediaViews(articleTitle) {
     if (!response.ok) return null;
     const data = await response.json();
     const views = (data.items || []).map((item) => item.views).filter((v) => typeof v === "number");
-    if (views.length < 6) return null;
+    // Week on week: the last 7 days against the 7 days before, so weekdays
+    // and weekends are compared like for like.
+    if (views.length < 14) return null;
     const mean = (list) => list.reduce((sum, v) => sum + v, 0) / list.length;
-    const first = mean(views.slice(0, 3));
-    const last = mean(views.slice(-3));
+    const last = mean(views.slice(-7));
+    const first = mean(views.slice(-14, -7));
     if (!first) return null;
     return Math.round(((last - first) / first) * 100);
   } catch (error) {
@@ -165,40 +173,45 @@ async function getWikipediaViews(articleTitle) {
 // numbers are no longer part of the score.
 function part(growth) {
   if (typeof growth !== "number" || isNaN(growth)) return 0;
-  return Math.max(0, Math.min(100, growth));
+  return Math.max(-100, Math.min(100, growth));
 }
 
+// A flat week starts at 25. Growth lifts the score, a fall lowers it, and a
+// crowded eBay UK takes up to 15 points off.
 function calculateViralScore(signals) {
-  const raw =
+  const momentum =
     0.5 * part(signals.searchGrowth) +
     0.3 * part(signals.youtubeGrowth) +
-    0.2 * part(signals.wikiGrowth) -
-    signals.competitionPenalty;
+    0.2 * part(signals.wikiGrowth);
+  const raw = 25 + 0.75 * momentum - 0.6 * signals.competitionPenalty;
   return Math.max(0, Math.min(100, Math.round(raw)));
 }
 
 async function getSearchData(keyword) {
   try {
+    // A 30-day request comes back as one point per day. The score uses week
+    // on week: the last 7 complete days against the 7 days before. (The old
+    // "last day vs first day of the week" comparison leaned negative for
+    // almost every product, because the newest hours are still incomplete.)
     const results = await googleTrends.interestOverTime({
       keyword: keyword,
       geo: "GB",
-      startTime: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
+      startTime: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000),
     });
     const data = JSON.parse(results);
     const timelineData = data.default.timelineData;
     if (!timelineData || timelineData.length === 0) return { growth: null };
-    const points = timelineData.map((d) => d.value[0]).filter((v) => typeof v === "number");
-    // A 7-day request comes back hourly (about 168 points). Comparing one hour
-    // with another is mostly noise, so compare the average of the last day
-    // with the average of the first day (or the outer quarters of a shorter
-    // series).
-    const size = points.length >= 48 ? 24 : Math.max(1, Math.floor(points.length / 4));
+    // Today's point is unfinished - leave it out.
+    const complete = timelineData.filter((d) => !d.isPartial);
+    const points = complete.map((d) => d.value[0]).filter((v) => typeof v === "number");
+    // Anything other than daily points (too few, or an hourly series) cannot
+    // be compared week on week - store "no data" rather than guess.
+    if (points.length < 14 || points.length > 45) return { growth: null };
     const mean = (list) => list.reduce((sum, v) => sum + v, 0) / list.length;
-    const firstValue = mean(points.slice(0, size));
-    const lastValue = mean(points.slice(-size));
-    // Next to no UK volume at either end means there is nothing to compare
-    // (that is what produced "-100%") - store "no data" instead.
-    if (points.length < 4 || firstValue < 1 || lastValue < 1) return { growth: null };
+    const lastValue = mean(points.slice(-7));
+    const firstValue = mean(points.slice(-14, -7));
+    // Next to no UK volume in either week means there is nothing to compare.
+    if (firstValue < 1 || lastValue < 1) return { growth: null };
     const growth = Math.round(((lastValue - firstValue) / firstValue) * 100);
     return { growth };
   } catch (error) {

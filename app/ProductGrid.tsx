@@ -236,7 +236,7 @@ export default function ProductGrid({ products, isLoggedIn, email, canStartTrial
         <span className="shrink-0">💡</span>
         <p>
           <span className="font-semibold text-[#0F172A]">How to read the Viral Score:</span>{" "}
-          It is built only from measured data: UK search growth counts most, then growth in YouTube videos and Wikipedia views, minus a penalty when eBay UK is already crowded.{" "}
+          It is built only from measured data: week-on-week UK search growth counts most, then the change in YouTube videos and Wikipedia views. A flat week starts at 25; growth lifts the score, a fall lowers it, and a crowded eBay UK takes points off.{" "}
           Labels describe momentum in the current week only, not sales:{" "}
           <span className="font-medium text-[#0F172A]">Breakout</span> (75+), <span className="font-medium text-[#0F172A]">Rising</span> (50-74),{" "}
           <span className="font-medium text-[#0F172A]">Early signs</span> (25-49) and <span className="font-medium text-[#0F172A]">Quiet this week</span> (below 25).{" "}
