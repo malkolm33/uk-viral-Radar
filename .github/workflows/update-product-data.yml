@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 jobs:
   update:
@@ -41,3 +42,43 @@ jobs:
           EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
           ETSY_API_KEY: ${{ secrets.ETSY_API_KEY }}
         run: node .github/scripts/update-product-data.mjs
+
+      - name: Run the watchdog checks
+        id: watchdog
+        if: always()
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          FRESH_HOURS: "6"
+        run: node .github/scripts/watchdog.mjs https://ukviralradar.com
+        continue-on-error: true
+
+      - name: Add the watchdog report to the run summary
+        if: always()
+        run: |
+          [ -f watchdog-report.md ] || echo "Watchdog crashed before writing a report - see $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > watchdog-report.md
+          cat watchdog-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open or update an issue when a check fails
+        if: always() && steps.watchdog.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create watchdog --repo "$GITHUB_REPOSITORY" --color B60205 --description "Watchdog alerts" 2>/dev/null || true
+          NUM=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label watchdog --json number --jq '.[0].number // empty')
+          if [ -n "$NUM" ]; then
+            gh issue comment "$NUM" --repo "$GITHUB_REPOSITORY" --body-file watchdog-report.md
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "Watchdog: a check failed on ukviralradar.com" --label watchdog --body-file watchdog-report.md
+          fi
+          exit 1
+
+      - name: Close the open issue when every check passes again
+        if: always() && steps.watchdog.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NUM=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label watchdog --json number --jq '.[0].number // empty')
+          if [ -n "$NUM" ]; then
+            gh issue close "$NUM" --repo "$GITHUB_REPOSITORY" --comment "All watchdog checks pass again ($(date -u +%F)). Closing automatically."
+          fi
