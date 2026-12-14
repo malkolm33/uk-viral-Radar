@@ -6,8 +6,8 @@ name: Content Robot
 # Mode and limits: .github/scripts/content-robot/config.json
 on:
   schedule:
-    - cron: "23 7 * * 2"   # every Tuesday ~07:23 UK (winter): weekly trends post
-    - cron: "41 7 3 * *"   # 3rd of each month: category deep-dive
+    - cron: "23 9 * * 2"   # every Tuesday ~09:23 UK (winter), after the 08:10 data run: weekly trends post
+    - cron: "41 9 3 * *"   # 3rd of each month: category deep-dive
   workflow_dispatch:
     inputs:
       type:

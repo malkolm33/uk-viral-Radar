@@ -2,11 +2,13 @@
 
 on:
   schedule:
-    # Runs at 06:00 UTC every day, which is 06:00 UK time in winter (GMT)
-    # and 07:00 UK time in summer (BST) - GitHub Actions cron always runs in
+    # Runs at 08:10 UTC every day - just after YouTube's daily API quota
+    # resets (08:00 UTC), so a manual re-run the day before can never leave
+    # this run without YouTube data. That is 08:10 UK time in winter (GMT)
+    # and 09:10 UK time in summer (BST) - GitHub Actions cron always runs in
     # UTC and doesn't adjust for UK daylight saving, same as
     # publish-scheduled-posts.yml.
-    - cron: "0 6 * * *"
+    - cron: "10 8 * * *"
   # Lets you trigger this manually from the Actions tab in GitHub, useful for
   # testing without waiting for the schedule.
   workflow_dispatch: {}
