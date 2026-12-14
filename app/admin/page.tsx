@@ -2,6 +2,7 @@
 export const dynamic = "force-dynamic";
 import { useEffect, useState } from "react";
 import { createClient } from "../lib/supabase-client";
+import NewsletterAdmin from "./NewsletterAdmin";
 
 
 
@@ -101,6 +102,7 @@ export default function AdminPage() {
 	return (
 		<main className="min-h-screen bg-[#F7F8FA] px-6 py-10"><div className="mx-auto max-w-4xl">
 			<h1 className="mb-6 text-2xl font-semibold text-[#0F172A]">Product Admin</h1>
+			<NewsletterAdmin password={passwordInput} />
 			<div className="mb-8 rounded-lg border border-[#E4E7EC] bg-white p-6"><h2 className="mb-4 text-lg font-semibold text-[#0F172A]">Add New Product</h2>
 				<form onSubmit={handleAddProduct} className="grid grid-cols-2 gap-3">
 					{([['name','Product name'],['search_keyword','Search keyword'],['wiki_title','Wikipedia page title'],['image_query','Image search term']] as const).map(([field, placeholder]) => <input key={field} placeholder={placeholder} required value={form[field]} onChange={(e) => update(field, e.target.value)} className="rounded-md border border-[#E4E7EC] px-3 py-2 text-sm" />)}

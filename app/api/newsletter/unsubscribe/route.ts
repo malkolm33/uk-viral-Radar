@@ -11,6 +11,9 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 // (one-click "List-Unsubscribe-Post" from mail apps, RFC 8058).
 export async function POST(request: NextRequest) {
   let token = request.nextUrl.searchParams.get("token") || "";
+  // One-click requests from mail apps carry the token in the address. They
+  // arrive from a few shared servers, so they are not counted per IP.
+  const oneClick = token !== "";
   if (!token) {
     try {
       const text = await request.text();
@@ -26,7 +29,7 @@ export async function POST(request: NextRequest) {
   if (!UUID_RE.test(token)) {
     return NextResponse.json({ error: "This unsubscribe link is not valid." }, { status: 400, headers });
   }
-  if (!(await allowHit(request, "unsubscribe", 20, 3600))) {
+  if (!oneClick && !(await allowHit(request, "unsubscribe", 60, 3600))) {
     return NextResponse.json({ error: "Too many attempts. Please try again later." }, { status: 429, headers });
   }
   const { error } = await createAdminClient()
