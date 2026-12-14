@@ -186,10 +186,10 @@ function DashboardPreview({ preview }: { preview: LivePreview | null }) {
   if (!preview) {
     return frame(
       <div className="bg-[#F0F9FF] p-6 text-center">
-        <p className="text-sm font-semibold text-[#0F172A]">Today&apos;s rankings are on the live list</p>
+        <p className="text-sm font-semibold text-[#0F172A]">Today&apos;s rankings are on the full list</p>
         <p className="mt-2 text-xs text-[#64748B]">The top 3 are free to view, no login needed.</p>
         <Link href="/dashboard" className="mt-4 inline-block rounded-full bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white">
-          View live rankings
+          View daily rankings
         </Link>
       </div>
     );
@@ -397,7 +397,7 @@ export default async function LandingPage() {
               href="/dashboard"
               className="hidden text-sm text-[#64748B] hover:text-[#0F172A] sm:inline"
             >
-              Live rankings
+              Daily rankings
             </Link>
             <Link
               href="/blog"
@@ -471,7 +471,7 @@ export default async function LandingPage() {
                   href="/dashboard"
                   className="rounded-full border border-[#E4E7EC] bg-white px-6 py-3 text-sm font-semibold text-[#0F172A]"
                 >
-                  View live rankings
+                  View daily rankings
                 </Link>
               </div>
               <p className="mt-4 text-xs text-[#64748B]">
@@ -543,7 +543,7 @@ export default async function LandingPage() {
                 href="/dashboard"
                 className="mt-8 block rounded-md border border-[#E4E7EC] bg-white py-2.5 text-center text-sm font-medium text-[#0F172A]"
               >
-                View live rankings
+                View daily rankings
               </Link>
             </div>
             <div className="relative z-10 rounded-lg border-2 border-[#16A34A] bg-white p-8 shadow-xl sm:scale-105">
@@ -611,7 +611,7 @@ export default async function LandingPage() {
       <footer className="border-t border-[#E4E7EC]">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-6 py-8 sm:px-10">
           <nav className="flex flex-wrap items-center justify-center gap-4 text-xs text-[#64748B]">
-            <Link href="/dashboard" className="hover:text-[#0F172A]">Live rankings</Link>
+            <Link href="/dashboard" className="hover:text-[#0F172A]">Daily rankings</Link>
             <Link href="/compare" className="hover:text-[#0F172A]">Compare</Link>
             <Link href="/tools" className="hover:text-[#0F172A]">Free Tools</Link>
             <Link href="/blog" className="hover:text-[#0F172A]">Blog</Link>

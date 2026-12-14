@@ -30,7 +30,7 @@ const FAQS = [
   },
   {
     q: "Is low competition enough to pick a product?",
-    a: "No. Low competition can also mean low demand. Combine it with a demand signal such as rising UK search interest - which is what the UK Viral Radar live rankings track every day.",
+    a: "No. Low competition can also mean low demand. Combine it with a demand signal such as rising UK search interest - which is what the UK Viral Radar rankings track every day.",
   },
 ];
 

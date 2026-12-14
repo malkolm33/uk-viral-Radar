@@ -1,0 +1,20 @@
+{
+ "_comment": "Approved occurrences of strong marketing words, per file. Re-approve with: node .github/scripts/claims-check.mjs --write (only after a person has checked each new claim is true and can be evidenced).",
+ "approved": {
+  "app/about/page.tsx :: guarantee": 1,
+  "app/blog/[slug]/DataPanel.tsx :: live": 1,
+  "app/lib/blog-posts.ts :: best": 9,
+  "app/lib/blog-posts.ts :: counted-people": 1,
+  "app/lib/blog-posts.ts :: live": 9,
+  "app/llms.txt/route.ts :: live": 1,
+  "app/privacy/page.tsx :: live": 1,
+  "app/ProductGrid.tsx :: live": 1,
+  "app/terms/page.tsx :: guarantee": 2,
+  "app/tools/fee-calculator/FeeCalculator.tsx :: best": 6,
+  "app/tools/page.tsx :: live": 2,
+  "app/tools/saturation-checker/page.tsx :: live": 6,
+  "app/tools/saturation-checker/SaturationChecker.tsx :: live": 8,
+  "app/VideoDemo.tsx :: live": 1,
+  "app/VideoSection.tsx :: live": 1
+ }
+}

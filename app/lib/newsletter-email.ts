@@ -67,7 +67,7 @@ ${rows.map(({ p, bits }) => `<table role="presentation" width="100%" cellpadding
 <p style="margin:8px 0;font-size:12px;color:#64748B;">Growth is week on week: the last 7 days against the 7 before. Scores are signals to investigate, not predictions or advice.</p>
 </td></tr>` : ""}
 <tr><td align="center" style="padding:16px 28px 24px 28px;">
-<a href="${SITE_URL}/dashboard" style="display:inline-block;background:#0F766E;color:#FFFFFF;text-decoration:none;font-size:15px;font-weight:bold;padding:12px 22px;border-radius:999px;">See the live rankings</a>
+<a href="${SITE_URL}/dashboard" style="display:inline-block;background:#0F766E;color:#FFFFFF;text-decoration:none;font-size:15px;font-weight:bold;padding:12px 22px;border-radius:999px;">See the daily rankings</a>
 </td></tr>
 <tr><td style="padding:16px 28px 24px 28px;border-top:1px solid #E2E8F0;font-size:12px;line-height:1.6;color:#64748B;">
 <p style="margin:0;">You are receiving this because you signed up for the UK Viral Radar weekly email at ukviralradar.com.</p>
@@ -86,7 +86,7 @@ ${rows.map(({ p, bits }) => `<table role="presentation" width="100%" cellpadding
     ...(rows.length
       ? [`Latest top 3 on our UK watchlist (updated ${updated}):`, ...rows.map(({ p, bits }) => `#${p.rank} ${p.name} - Viral Score ${p.score}/100 - ${bits.join(", ")}`), "Growth is week on week: the last 7 days against the 7 before. Scores are signals to investigate, not predictions or advice.", ""]
       : []),
-    `Live rankings: ${SITE_URL}/dashboard`,
+    `Daily rankings: ${SITE_URL}/dashboard`,
     "",
     "You are receiving this because you signed up for the UK Viral Radar weekly email at ukviralradar.com.",
     `Unsubscribe: ${unsubscribe} (or reply to this email and we will remove you)`,

@@ -1,0 +1,28 @@
+name: Claims Check
+
+# Fails when a page gains a strong marketing word ("live", "best",
+# "guaranteed", a number of users...) that is not in the approved register
+# (.github/audit/claims.json). GitHub emails the owner when it fails.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - ".github/audit/claims.json"
+      - ".github/scripts/claims-check.mjs"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  claims:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Compare page wording with the approved register
+        run: node .github/scripts/claims-check.mjs

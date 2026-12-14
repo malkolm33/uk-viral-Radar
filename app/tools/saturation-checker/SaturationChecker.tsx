@@ -228,7 +228,7 @@ export default function SaturationChecker() {
                 Competition is only half the picture. See which products have <b>rising demand</b> right now.
               </p>
               <Link href="/dashboard" className="shrink-0 rounded-xl bg-[#15803D] px-4 py-2 text-sm font-semibold text-white hover:bg-[#15803D]">
-                View live rankings →
+                View daily rankings →
               </Link>
             </div>
             <p className="text-[11px] text-[#64748B]">
