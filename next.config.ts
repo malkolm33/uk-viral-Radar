@@ -8,6 +8,15 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "images.unsplash.com" },
     ],
   },
+  // The separate weekly "fastest rising" posts were replaced on 15 Dec 2026 by
+  // one page that is updated in place. Old addresses go to the new page.
+  async redirects() {
+    return [
+      "uk-fastest-rising-products-week-2026-11-16",
+      "uk-fastest-rising-products-week-2026-11-17",
+      "fastest-rising-products-uk-2026-11-24",
+    ].map((slug) => ({ source: `/blog/${slug}`, destination: "/uk-rising-products", permanent: true }));
+  },
   async headers() {
     return [
       {

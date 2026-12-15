@@ -612,6 +612,7 @@ export default async function LandingPage() {
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-6 py-8 sm:px-10">
           <nav className="flex flex-wrap items-center justify-center gap-4 text-xs text-[#64748B]">
             <Link href="/dashboard" className="hover:text-[#0F172A]">Daily rankings</Link>
+            <Link href="/uk-rising-products" className="hover:text-[#0F172A]">This week&apos;s risers</Link>
             <Link href="/compare" className="hover:text-[#0F172A]">Compare</Link>
             <Link href="/tools" className="hover:text-[#0F172A]">Free Tools</Link>
             <Link href="/blog" className="hover:text-[#0F172A]">Blog</Link>

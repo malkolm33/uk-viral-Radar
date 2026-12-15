@@ -5,4 +5,4 @@
 export const NEWSLETTER_CONSENT_VERSION = "2026-12-14";
 export const NEWSLETTER_CONSENT_TEXT =
   "By subscribing you agree to receive the UK Viral Radar weekly email. Unsubscribe at any time.";
-export const NEWSLETTER_SOURCES = ["home", "blog", "post"] as const;
+export const NEWSLETTER_SOURCES = ["home", "blog", "post", "weekly"] as const;

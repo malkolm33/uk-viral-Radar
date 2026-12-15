@@ -9,6 +9,7 @@ import { usePathname } from "next/navigation";
 // pages through the sitemap alone.
 const LINKS = [
   { href: "/dashboard", label: "Daily rankings" },
+  { href: "/uk-rising-products", label: "This week's risers" },
   { href: "/tools", label: "Free tools" },
   { href: "/tools/saturation-checker", label: "Saturation checker" },
   { href: "/tools/fee-calculator", label: "Fee calculator" },

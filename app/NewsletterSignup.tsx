@@ -6,7 +6,7 @@ import { NEWSLETTER_CONSENT_TEXT } from "./lib/newsletter";
 
 // Weekly email sign-up box. Light sky-blue panel with a turquoise frame, in
 // line with the site's design rule (no dark backgrounds).
-export default function NewsletterSignup({ source }: { source: "home" | "blog" | "post" }) {
+export default function NewsletterSignup({ source }: { source: "home" | "blog" | "post" | "weekly" }) {
   const [email, setEmail] = useState("");
   const [website, setWebsite] = useState("");
   const [state, setState] = useState<"idle" | "busy" | "done">("idle");

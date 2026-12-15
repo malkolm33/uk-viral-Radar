@@ -25,6 +25,7 @@ export function GET() {
     "## Main pages",
     `- [Home](${SITE_URL}/): What UK Viral Radar is, how the Viral Score works, pricing and FAQ`,
     `- [Rankings](${SITE_URL}/dashboard): The watchlist ranked by today's Viral Score (refreshed daily)`,
+    `- [Fastest rising UK products this week](${SITE_URL}/uk-rising-products): The 12 products with the strongest UK momentum, from Monday's snapshot; one page, updated every week`,
     `- [Compare](${SITE_URL}/compare): How UK Viral Radar compares with other trend research tools on price and UK coverage`,
     `- [Is my product saturated? (free checker)](${SITE_URL}/tools/saturation-checker): Live eBay UK and Etsy listing counts and seller spread for any product`,
     `- [eBay UK vs Etsy UK fee calculator](${SITE_URL}/tools/fee-calculator): Every 2026 eBay UK and Etsy UK seller fee side by side, with profit per sale`,
