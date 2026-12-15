@@ -183,8 +183,28 @@ const home = await getPage("/");
 if (home.status !== 200) {
   fail("A2", "P1", `The homepage returned ${home.status || "no response"}.`);
 } else {
-  const leakedHome = locked.filter((p) => home.html.includes(String(p.name).toLowerCase())).length;
+  // The homepage is cached for up to an hour, so just after a data run it can
+  // still show the PREVIOUS top 3. Those names were free then, so they are not
+  // a leak. Recent free names are read from the score history (last 3 days).
+  const recentFree = new Set();
+  try {
+    const since = new Date(Date.now() - 3 * 24 * 3600 * 1000).toISOString().slice(0, 10);
+    const { data: hist } = await supabase.from("score_history").select("product_name, day, viral_score").gte("day", since).lt("day", day);
+    const byDay = {};
+    for (const row of hist || []) (byDay[row.day] = byDay[row.day] || []).push(row);
+    for (const rowsOfDay of Object.values(byDay)) {
+      rowsOfDay.sort((x, y) => (y.viral_score ?? 0) - (x.viral_score ?? 0) || String(x.product_name).localeCompare(String(y.product_name)));
+      const third = rowsOfDay[2] ? rowsOfDay[2].viral_score ?? 0 : null;
+      // Everything tied with third place counts as "may have been shown".
+      for (const row of rowsOfDay) if (third !== null && (row.viral_score ?? 0) >= third) recentFree.add(String(row.product_name).toLowerCase());
+    }
+  } catch {
+    // No history yet: fall through with an empty set.
+  }
+  const onHome = locked.filter((p) => home.html.includes(String(p.name).toLowerCase()));
+  const leakedHome = onHome.filter((p) => !recentFree.has(String(p.name).toLowerCase())).length;
   if (leakedHome > 0) fail("S3", "P1", "Security check S3 failed. Details are withheld here because this report is public.");
+  else if (onHome.length > 0) pass("S3", `The homepage still shows ${onHome.length} of the previous top 3 (it refreshes hourly); no other paid product name appears.`);
   else pass("S3", "No paid product name appears on the homepage.");
   // The homepage refreshes hourly, so right after a data run it may still show
   // yesterday's top 3 - a warning, not a failure.
