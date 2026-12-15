@@ -453,29 +453,32 @@ export default async function LandingPage() {
                 Built exclusively for UK dropshippers and e-commerce sellers
               </div>
               <h1 className="text-4xl font-bold tracking-tight text-[#0F172A] sm:text-5xl">
-                See which products are <span className="text-[#16A34A]">gaining ground in the UK</span>
+                Check if a product is <span className="text-[#16A34A]">already saturated on eBay UK</span>, before you buy stock
               </h1>
               <p className="mx-auto mt-5 max-w-xl text-base text-[#64748B] sm:text-lg lg:mx-0">
-                A hand-picked UK product watchlist, re-scored every day from Google Trends, Wikipedia,
-                eBay UK, Etsy and YouTube and combined into one Viral Score. The top 3 are free to
-                view, with no login.
+                Type any product and see how crowded eBay UK and Etsy already are. It is free, with no
+                sign-up. Then follow our hand-picked UK watchlist, re-scored every day from Google
+                Trends, Wikipedia and YouTube into one Viral Score. The top 3 are free to view.
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
                 <Link
-                  href="/login?mode=signup"
+                  href="/tools/saturation-checker"
                   className="rounded-full bg-[#15803D] px-6 py-3 text-sm font-semibold text-white"
+                >
+                  Check a product free
+                </Link>
+                <Link
+                  href="/login?mode=signup"
+                  className="rounded-full border border-[#E4E7EC] bg-white px-6 py-3 text-sm font-semibold text-[#0F172A]"
                 >
                   Start 7-day free trial
                 </Link>
-                <Link
-                  href="/dashboard"
-                  className="rounded-full border border-[#E4E7EC] bg-white px-6 py-3 text-sm font-semibold text-[#0F172A]"
-                >
+                <Link href="/dashboard" className="px-2 py-3 text-sm font-semibold text-[#0F766E] underline">
                   View daily rankings
                 </Link>
               </div>
               <p className="mt-4 text-xs text-[#64748B]">
-                No card needed. Full list for 7 days, then back to the free top 3 unless you choose Pro at
+                Trial: no card needed. Full list for 7 days, then back to the free top 3 unless you choose Pro at
                 £9.99/month. One trial per account.
               </p>
             </div>
