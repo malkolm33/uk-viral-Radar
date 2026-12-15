@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "../../lib/supabase-admin";
+import { notifyOwner } from "../../lib/owner-notify";
 import { grantPaypalMonth, PRICE } from "../../lib/paypal-pro";
 
 const PAYPAL_API = "https://api-m.paypal.com";
@@ -100,6 +101,9 @@ export async function POST(request: NextRequest) {
 				console.error("[paypal-capture] Supabase profiles update FAILED:", granted.error);
 			} else {
 				console.log("[paypal-capture] Pro until", granted.until, granted.skipped ? "(already recorded)" : "");
+				if (!granted.skipped) {
+					await notifyOwner("New payment - Pro month by PayPal", [`Account: ${email}`, `Paid through PayPal: ${capture.amount.value} ${capture.amount.currency_code} (before PayPal's fees).`, `Pro access runs until ${granted.until}.`]);
+				}
 			}
 		} else {
 			console.error(

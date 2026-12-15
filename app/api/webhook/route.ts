@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { createAdminClient } from "../../lib/supabase-admin";
+import { notifyOwner } from "../../lib/owner-notify";
 import { getStripe } from "../../lib/stripe";
 
 // The account is found by the Supabase user id we attach at checkout, so a
@@ -81,6 +82,9 @@ export async function POST(request: NextRequest) {
 							.eq("email", email)
 							.is("pro_until", null);
 				if (error) throw new Error(error.message);
+				if (event.type === "customer.subscription.deleted") {
+					await notifyOwner("A Pro subscription has ended", [`Account: ${email}`, "The Stripe subscription was cancelled or ended. Pro access has been switched off."]);
+				}
 			}
 		} catch (error) {
 			console.error("Could not update Pro after a subscription change:", error);
@@ -111,6 +115,8 @@ export async function POST(request: NextRequest) {
 				console.error("Could not grant Pro after checkout:", error.message);
 				return NextResponse.json({ error: "Retry later" }, { status: 500 });
 			}
+			const paid = typeof session.amount_total === "number" ? `${(session.amount_total / 100).toFixed(2)} ${(session.currency || "").toUpperCase()}` : "amount not given";
+			await notifyOwner("New payment - Pro subscription", [`Account: ${email}`, `Paid by card through Stripe: ${paid} (before Stripe's fees and tax).`, "Pro access is now switched on for this account."]);
 		}
 	}
 

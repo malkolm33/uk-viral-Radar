@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "../../lib/supabase-server";
 import { createAdminClient } from "../../lib/supabase-admin";
+import { notifyOwner } from "../../lib/owner-notify";
 import { allowHit, sameOrigin } from "../../lib/request-guard";
 import { TRIAL_DAYS } from "../../lib/trial";
 
@@ -33,5 +34,6 @@ export async function POST(request: NextRequest) {
     console.error("Could not start trial:", error.message);
     return NextResponse.json({ error: "Could not start your trial right now. Please try again shortly." }, { status: 500 });
   }
+  await notifyOwner("A free trial has started", [`Account: ${user.email}`, `The 7-day trial ends on ${endsAt.slice(0, 10)}. No payment was taken.`]);
   return NextResponse.json({ ok: true, endsAt });
 }
