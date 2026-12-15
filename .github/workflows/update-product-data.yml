@@ -1,17 +1,22 @@
 ﻿name: Update Product Data
 
 on:
-  schedule:
-    # Runs at 08:10 UTC every day - just after YouTube's daily API quota
-    # resets (08:00 UTC), so a manual re-run the day before can never leave
-    # this run without YouTube data. That is 08:10 UK time in winter (GMT)
-    # and 09:10 UK time in summer (BST) - GitHub Actions cron always runs in
-    # UTC and doesn't adjust for UK daylight saving, same as
-    # publish-scheduled-posts.yml.
-    - cron: "10 8 * * *"
-  # Lets you trigger this manually from the Actions tab in GitHub, useful for
-  # testing without waiting for the schedule.
-  workflow_dispatch: {}
+  # No "schedule:" here on purpose. GitHub started its scheduled runs 9 to 20
+  # hours late on this repository (and skipped some), so the daily start now
+  # comes from the database's own scheduler (Supabase pg_cron), which calls
+  # this workflow at 08:10 UTC - just after YouTube's daily API quota resets.
+  # See docs/sql/2026-12-15-external-trigger.sql.
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Run even if the data was already updated in the last 20 hours (a second run on one day uses up the YouTube quota)"
+        type: boolean
+        default: false
+
+# Never two data runs at once.
+concurrency:
+  group: update-product-data
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -41,6 +46,7 @@ jobs:
           EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
           EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
           ETSY_API_KEY: ${{ secrets.ETSY_API_KEY }}
+          FORCE_RUN: ${{ inputs.force }}
         run: node .github/scripts/update-product-data.mjs
 
       - name: Run the watchdog checks
@@ -49,7 +55,7 @@ jobs:
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          FRESH_HOURS: "6"
+          FRESH_HOURS: "22"
         run: node .github/scripts/watchdog.mjs https://ukviralradar.com
         continue-on-error: true
 

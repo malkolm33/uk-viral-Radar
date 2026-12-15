@@ -39,7 +39,7 @@ jobs:
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          FRESH_HOURS: "30"
+          FRESH_HOURS: "26"
         run: node .github/scripts/watchdog.mjs https://ukviralradar.com
         continue-on-error: true
 

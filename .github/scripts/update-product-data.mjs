@@ -222,7 +222,20 @@ async function getSearchData(keyword) {
 async function main() {
   const { data: products, error } = await supabase
     .from("products")
-    .select("id, name, search_keyword, wiki_title, viral_score");
+    .select("id, name, search_keyword, wiki_title, viral_score, last_updated");
+
+  // Guard against a second run on the same day: one run uses most of the
+  // YouTube daily quota, so a second one would store "no data" for YouTube.
+  // If at least 80% of the products were updated in the last 20 hours, stop
+  // here - unless the run was started with "force".
+  if (!error && products && products.length > 0 && process.env.FORCE_RUN !== "true") {
+    const cutoff = Date.now() - 20 * 60 * 60 * 1000;
+    const fresh = products.filter((p) => p.last_updated && new Date(p.last_updated).getTime() > cutoff).length;
+    if (fresh / products.length >= 0.8) {
+      console.log(`Skipped: ${fresh} of ${products.length} products were already updated in the last 20 hours. Start the run with "force" to update anyway.`);
+      return;
+    }
+  }
 
   if (error) {
     console.error("Failed to load products from Supabase:", error.message);
