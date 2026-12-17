@@ -10,6 +10,7 @@ import { usePathname } from "next/navigation";
 const LINKS = [
   { href: "/dashboard", label: "Daily rankings" },
   { href: "/uk-rising-products", label: "This week's risers" },
+  { href: "/uk-product-pulse", label: "UK Product Pulse" },
   { href: "/tools", label: "Free tools" },
   { href: "/tools/saturation-checker", label: "Saturation checker" },
   { href: "/tools/fee-calculator", label: "Fee calculator" },

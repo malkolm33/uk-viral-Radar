@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PulseTeaser from "./PulseTeaser";
 import StatusIndicator from "./StatusIndicator";
 const WHATSAPP_NUMBER = "447807868447"; // TODO: add your number with country code, no spaces, e.g. 447911123456
 import Testimonials from "./Testimonials";
@@ -488,6 +489,8 @@ export default async function LandingPage() {
           </div>
         </section>
 
+        <PulseTeaser />
+
         <Testimonials />
 
         {/* Pricing */}
@@ -616,6 +619,7 @@ export default async function LandingPage() {
           <nav className="flex flex-wrap items-center justify-center gap-4 text-xs text-[#64748B]">
             <Link href="/dashboard" className="hover:text-[#0F172A]">Daily rankings</Link>
             <Link href="/uk-rising-products" className="hover:text-[#0F172A]">This week&apos;s risers</Link>
+            <Link href="/uk-product-pulse" className="hover:text-[#0F172A]">UK Product Pulse</Link>
             <Link href="/compare" className="hover:text-[#0F172A]">Compare</Link>
             <Link href="/tools" className="hover:text-[#0F172A]">Free Tools</Link>
             <Link href="/blog" className="hover:text-[#0F172A]">Blog</Link>
