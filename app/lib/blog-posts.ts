@@ -75,10 +75,10 @@ Perhaps the biggest shift in UK e-commerce over the past few years is that trend
     imageUrl: "https://images.unsplash.com/photo-1649073005971-37babef31983?w=1200&h=630&fit=crop&q=80&auto=format",
   },
   {
-    title: "eBay UK vs Etsy UK: Where Should You Sell?",
+    title: "eBay or Etsy in the UK: Which Is Cheaper to Sell On? (2026 Fees)",
     slug: "ebay-uk-vs-etsy-uk-where-should-you-sell",
     excerpt:
-      "A practical comparison of eBay UK and Etsy UK fees, audiences and category fit, to help you decide where a product is worth listing.",
+      "Should you sell on eBay or Etsy in the UK? Compare 2026 seller fees, audiences and category fit to see which is cheaper for what you sell.",
     content: `For UK sellers deciding where to list a product, eBay and Etsy solve different problems and charge for the privilege in different ways. Neither platform is universally "better" - the right choice depends heavily on what you're selling and how you're sourcing it.
 
 ## Fees: eBay UK vs Etsy UK
