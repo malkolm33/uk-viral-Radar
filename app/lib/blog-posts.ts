@@ -83,9 +83,9 @@ Perhaps the biggest shift in UK e-commerce over the past few years is that trend
 
 ## Fees: eBay UK vs Etsy UK
 
-On eBay UK, private sellers pay no final value fee, but if you are selling as a business (which most dropshippers are), eBay charges a final value fee of around 12.9% of the total sale in most categories (some categories are lower) plus a per-order fee of £0.40 on orders over £10 (£0.30 at £10 or less), as of 2026. Business fees are shown excluding VAT. Etsy UK's fee structure is more fragmented: a listing fee of £0.16-0.20 per item, a 6.5% transaction fee, and payment processing of around 4% plus £0.20 per order - which together typically works out to somewhere around 10-11% of the sale price, depending on the order value.
+On eBay UK, UK-based private sellers pay no final value fee on most items. If you are selling as a business (which most dropshippers are), eBay charges a final value fee that depends on the category: 12.9% in Everything Else, 11.9% in Clothes, Shoes & Accessories and in Home, Furniture & DIY, and 9.9% in Books, Comics & Magazines, with some categories higher or lower. On top of that there is a per-order fee of £0.40 on orders over £10 (£0.30 at £10 or less) and a regulatory operating fee of 0.35% of the total sale. Listing fees may also apply, depending on whether you have an eBay Shop. eBay shows these fees excluding VAT. Etsy UK's fees come in more pieces: a listing fee of 0.20 US dollars per item (about 16p), a 6.5% transaction fee, payment processing of 4% plus £0.20 per order, and a UK regulatory operating fee of 0.48%. Together that comes to roughly 12% of a £30 order. These figures were checked against eBay's and Etsy's own fee pages on 18 December 2026; both change their fees from time to time, so check before you price.
 
-On a £30 product, that works out to roughly £4.27 in eBay business-seller fees versus around £3.52 on Etsy - so on standard fees alone Etsy usually comes out a little cheaper for business sellers, although Etsy's Offsite Ads fee (below) can quickly reverse that on individual orders.
+On a £30 order, that works out to roughly £4.38 in eBay business-seller fees at the 12.9% rate (about £4.08 in an 11.9% category and about £3.48 in Books at 9.9%), versus around £3.65 on Etsy. So on standard fees Etsy is usually a little cheaper, unless your item sits in one of eBay's lower-fee categories. Etsy's Offsite Ads fee (below) can also reverse that on individual orders.
 
 ## What Sells Best Where
 
@@ -95,11 +95,11 @@ Etsy UK works differently - buyers arrive browsing rather than searching for a s
 
 ## Etsy's Offsite Ads Fee
 
-One cost that catches new Etsy sellers off guard is Offsite Ads. Etsy automatically advertises some listings across the web and on social platforms, and if a sale results from one of those ads, Etsy charges an additional 12-15% fee on top of its standard fees. Shops under a certain revenue threshold can opt out, but larger shops are enrolled automatically - so it's worth checking your settings and factoring this into your margin calculations before assuming Etsy's fees are always the cheaper option.
+One cost that catches new Etsy sellers off guard is Offsite Ads. Etsy automatically advertises some listings across the web and on social platforms, and if a sale results from one of those ads, Etsy charges an additional fee on top of its standard fees: 15% of the order for shops that made less than 10,000 US dollars on Etsy in the past 365 days, and 12% for shops at or above that level, capped at 100 US dollars per order. Whether a shop can opt out depends on its sales level under Etsy's policy, so it's worth checking your settings and factoring this into your margin calculations before assuming Etsy's fees are always the cheaper option.
 
 ## So, Which Platform Should You Choose?
 
-In practice, the decision usually comes down to the product rather than a blanket preference for one platform. Commodity items that buyers search for by name tend to do better on eBay; anything with a handmade, vintage, or personalised angle tends to do better on Etsy. Running the same product on both isn't unusual either, since eBay's free listing allowance and Etsy's small listing fee make it cheap to test both audiences and see where demand and competition actually sit.
+In practice, the decision usually comes down to the product rather than a blanket preference for one platform. Commodity items that buyers search for by name tend to do better on eBay; anything with a handmade, vintage, or personalised angle tends to do better on Etsy. Running the same product on both isn't unusual either, since listing costs on both are small next to the sale fees, which makes it cheap to test both audiences and see where demand and competition actually sit.
 
 That's also where having visibility into both marketplaces at once helps. UK Viral Radar tracks eBay and Etsy listings side by side alongside broader trend signals, so instead of guessing, you can see which platform currently has less competition for a given product before deciding where to put your listing effort.`,
     date: "2026-09-17",
@@ -173,10 +173,10 @@ Order samples and place your first real stock order now, not in November. Most o
     imageUrl: "https://images.unsplash.com/photo-1750814019023-4e43037f5075?w=1200&h=630&fit=crop&q=80&auto=format", 
   },
   {
-    title: "How to Find Products That Actually Sell (Without Guessing)",
+    title: "How to Find Products to Sell Online in the UK (2026 Guide)",
     slug: "how-to-find-profitable-products-to-sell-online",
     excerpt:
-      "A practical look at how sellers actually spot profitable dropshipping products in 2026, instead of copying whatever's trending on someone else's feed.",
+      "How to find products to sell online in the UK: check search interest, competition and margin before you buy stock, instead of copying someone else's feed.",
     content: `Most people picking dropshipping products in 2026 are still doing it backwards. They open TikTok, see something get half a million likes, and assume that's the signal. By the time a product is viral enough for you to notice it casually scrolling, a few thousand other sellers have already noticed it too - and the margin has usually gone with them.
 
 Real product research isn't about spotting the loudest thing online. It's slower and less exciting than that: checking what's actually selling on the marketplaces where people buy, not just where they scroll, and being honest with yourself about whether you're early or six months late.
