@@ -6,9 +6,9 @@ name: Content Robot
 # Mode and limits: .github/scripts/content-robot/config.json
 on:
   schedule:
-    # The weekly "fastest rising" post is switched off (15 Dec 2026): a new page
-    # every week added thin pages. It is being replaced by one page that is
-    # updated in place. To write one by hand, use "Run workflow".
+    # Weekly post switched back on at the owner's request (18 Dec 2026). It was
+    # off from 15 Dec; /uk-rising-products stays as the page updated in place.
+    - cron: "23 9 * * 2"   # every Tuesday after the 08:10 data run: weekly trends post
     - cron: "41 9 3 * *"   # 3rd of each month: category deep-dive
   workflow_dispatch:
     inputs:
