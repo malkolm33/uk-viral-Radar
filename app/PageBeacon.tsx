@@ -43,6 +43,8 @@ export default function PageBeacon() {
       const link = target.closest("a");
       const button = target.closest("button");
       if (link && (link.getAttribute("href") || "").startsWith("/login?mode=signup")) label = "signup_link";
+      else if (link && link.getAttribute("href") === "/tools/saturation-checker") label = "checker_link";
+      else if (link && link.getAttribute("href") === "/uk-product-pulse") label = "pulse_link";
       else if (button) {
         const text = (button.textContent || "").trim().toLowerCase();
         if (text.startsWith("start 7-day") || text.startsWith("start free trial")) label = "trial_button";

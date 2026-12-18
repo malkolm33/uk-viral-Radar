@@ -9,8 +9,8 @@ import { allowHit, readSmallJson, sameOrigin } from "../../lib/request-guard";
 // The weekly audit reads these totals to see where visitors drop off.
 
 const EVENTS = new Set(["view", "cta"]);
-const CTAS = new Set(["signup_link", "trial_button", "upgrade_button", "newsletter"]);
-const PAGES = new Set(["/", "/dashboard", "/login", "/compare", "/about", "/blog", "/tools", "/contact", "/privacy", "/terms", "/reset-password", "/newsletter/unsubscribe"]);
+const CTAS = new Set(["signup_link", "trial_button", "upgrade_button", "newsletter", "checker_link", "pulse_link"]);
+const PAGES = new Set(["/", "/dashboard", "/login", "/compare", "/about", "/blog", "/tools", "/contact", "/privacy", "/terms", "/reset-password", "/newsletter/unsubscribe", "/uk-rising-products", "/uk-product-pulse"]);
 const BOT = /bot|crawl|spider|slurp|preview|monitor|headless|lighthouse|pingdom|uptime|curl|wget|python|node-fetch|axios/i;
 
 // Unknown paths are folded into "other" so junk requests cannot fill the table.
