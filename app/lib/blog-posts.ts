@@ -466,11 +466,20 @@ export function getReadingTimeMinutes(post: BlogPost): number {
   return Math.max(1, Math.ceil(wordCount / 200));
 }
 
-// Other visible posts in the same category, for the "Related posts" section
-// at the bottom of a post - newest first, current post excluded.
+// Posts for the "Related posts" section at the bottom of a post. Visible posts
+// are put in date order and each post links to the next ones in that circle,
+// so every post is linked from the same number of other posts. (Picking the
+// newest posts of the same category left older posts, and the only post of a
+// category, with no links from other posts.)
 export function getRelatedPosts(post: BlogPost, limit = 2): BlogPost[] {
-  return getVisiblePosts()
-    .filter((p) => p.slug !== post.slug && p.category === post.category)
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-    .slice(0, limit);
+  const ordered = getVisiblePosts().sort(
+    (a, b) => a.date.localeCompare(b.date) || a.slug.localeCompare(b.slug)
+  );
+  const index = ordered.findIndex((p) => p.slug === post.slug);
+  if (index === -1) return [];
+  const related: BlogPost[] = [];
+  for (let step = 1; step < ordered.length && related.length < limit; step++) {
+    related.push(ordered[(index + step) % ordered.length]);
+  }
+  return related;
 }

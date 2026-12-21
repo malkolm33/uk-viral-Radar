@@ -8,7 +8,7 @@ import NewsletterSignup from "../NewsletterSignup";
 // here is edited by hand; it follows the data job.
 export const revalidate = 3600;
 
-const TITLE = "UK Product Pulse: Daily Interest Signals for 39 Products - UK Viral Radar";
+const TITLE = "UK Product Pulse: Daily Interest Signals for 39 Products";
 const DESCRIPTION =
   "How many tracked products are rising in UK search interest today, which signal is moving, and which scores changed most. Updated daily.";
 

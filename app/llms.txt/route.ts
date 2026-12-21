@@ -31,6 +31,8 @@ export function GET() {
     `- [Is my product saturated? (free checker)](${SITE_URL}/tools/saturation-checker): Live eBay UK and Etsy listing counts and seller spread for any product`,
     `- [eBay UK vs Etsy UK fee calculator](${SITE_URL}/tools/fee-calculator): Every 2026 eBay UK and Etsy UK seller fee side by side, with profit per sale`,
     `- [Free profit margin calculator](${SITE_URL}/tools/profit-calculator): Work out margin before listing a product`,
+    `- [Free tools](${SITE_URL}/tools): The three free tools on one page: saturation checker, fee calculator and profit margin calculator`,
+    `- [Blog](${SITE_URL}/blog): Guides for UK online sellers on finding products and selling on eBay UK and Etsy UK`,
     `- [About and methodology](${SITE_URL}/about): What UK Viral Radar is, its data sources and how the daily Viral Score works`,
     `- [Contact](${SITE_URL}/contact): Questions, feedback and support (info@ukviralradar.com)`,
     "",
