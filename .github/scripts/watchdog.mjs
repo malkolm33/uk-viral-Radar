@@ -117,19 +117,28 @@ else pass("D6", `One run uses ${quota} of 10,000 YouTube quota units.`);
 
 // ---------- Track record: one unchangeable copy of today's scores ----------
 const day = new Date().toISOString().slice(0, 10);
-const rows = products.map((p) => ({
-  product_name: p.name,
-  day,
-  viral_score: isNum(p.viral_score) ? p.viral_score : null,
-  search_growth: isNum(p.search_growth) ? p.search_growth : null,
-  youtube_growth: isNum(p.youtube_growth) ? p.youtube_growth : null,
-  wiki_growth: isNum(p.wiki_growth) ? p.wiki_growth : null,
-  ebay_listing_count: isNum(p.ebay_listing_count) ? p.ebay_listing_count : null,
-}));
-// ignoreDuplicates: the first copy of the day stands; a re-run never rewrites history.
-const { error: histError } = await supabase.from("score_history").upsert(rows, { onConflict: "product_name,day", ignoreDuplicates: true });
-if (histError) fail("H1", "P2", "Today's scores could not be saved to the score history.");
-else pass("H1", `Score history saved for ${day}.`);
+// Only once today's data run has finished. A watchdog run in the small hours
+// (before the 08:10 data run) used to save yesterday's scores under today's
+// date, and because the first copy of the day stands, the real figures were
+// then never stored for that day.
+const updatedToday = products.filter((p) => p.last_updated && String(new Date(p.last_updated).toISOString()).slice(0, 10) === day).length;
+if (updatedToday / total < 0.8) {
+  pass("H1", `Score history for ${day} not saved yet: waiting for today's data run (${updatedToday} of ${total} products updated today).`);
+} else {
+  const rows = products.map((p) => ({
+    product_name: p.name,
+    day,
+    viral_score: isNum(p.viral_score) ? p.viral_score : null,
+    search_growth: isNum(p.search_growth) ? p.search_growth : null,
+    youtube_growth: isNum(p.youtube_growth) ? p.youtube_growth : null,
+    wiki_growth: isNum(p.wiki_growth) ? p.wiki_growth : null,
+    ebay_listing_count: isNum(p.ebay_listing_count) ? p.ebay_listing_count : null,
+  }));
+  // ignoreDuplicates: the first copy of the day stands; a re-run never rewrites history.
+  const { error: histError } = await supabase.from("score_history").upsert(rows, { onConflict: "product_name,day", ignoreDuplicates: true });
+  if (histError) fail("H1", "P2", "Today's scores could not be saved to the score history.");
+  else pass("H1", `Score history saved for ${day}.`);
+}
 
 // ---------- Security (codes only - this report is public) ----------
 try {
