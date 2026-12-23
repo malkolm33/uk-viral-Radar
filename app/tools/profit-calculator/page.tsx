@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FeedbackCard from "../../FeedbackCard";
 import type { Metadata } from "next";
 import ProfitCalculatorForm from "./ProfitCalculatorForm";
 
@@ -41,6 +42,14 @@ export default function ProfitCalculatorPage() {
 
         <div className="mt-8">
           <ProfitCalculatorForm />
+        </div>
+
+        <div className="mt-8">
+          <FeedbackCard
+            page="/tools/profit-calculator"
+            question="Was this calculator useful?"
+            prompt="What were you working out, and was anything missing?"
+          />
         </div>
 
         <div className="mt-10 flex flex-col items-center gap-4 rounded-lg border border-[#16A34A]/30 bg-[#16A34A]/5 p-8 text-center sm:p-10">

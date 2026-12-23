@@ -17,7 +17,7 @@ export default function PrivacyPolicyPage() {
 
         <div className="rounded-lg border border-[#E4E7EC] bg-white p-8 sm:p-10">
           <h1 className="text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">Privacy Policy</h1>
-          <p className="mt-2 text-sm text-[#64748B]">Last updated: 14 December 2026</p>
+          <p className="mt-2 text-sm text-[#64748B]">Last updated: 23 December 2026</p>
 
           <div className="mt-4 rounded-md border border-[#E4E7EC] bg-[#F7F8FA] p-4 text-xs leading-relaxed text-[#64748B]">
             This is a draft policy provided as a general starting point and has not been reviewed by a
@@ -180,7 +180,7 @@ export default function PrivacyPolicyPage() {
               </p>
               <p className="mt-2 text-[#64748B]">
                 <strong className="text-[#0F172A]">Protecting our forms.</strong> To stop abuse of our
-                sign-up, trial and contact forms we count recent requests using a one-way scrambled
+                sign-up, trial, contact and feedback forms we count recent requests using a one-way scrambled
                 (hashed) version of the IP address. We do not store the IP address itself, and these
                 counts are deleted after a few days.
               </p>
@@ -193,6 +193,17 @@ export default function PrivacyPolicyPage() {
                 linked to you. For signed-in accounts we also record the days on which the account
                 opened the rankings page, so we can tell whether the product is being used. We use
                 these figures only to find and fix problems with the Service.
+              </p>
+              <p className="mt-2 text-[#64748B]">
+                <strong className="text-[#0F172A]">Feedback.</strong> On our free tools and the rankings
+                page you can tell us whether the page was useful and, if you wish, add a short comment
+                and an email address for a reply. We store your answer, the comment, the email address
+                if you give one, which page it came from and whether you were signed in. We do not store
+                your IP address or your account with it, and no cookie is used. We use feedback to
+                improve the Service (our legitimate interest) and will never publish what you wrote
+                without asking you first. Feedback is stored with Supabase, a copy is emailed to us
+                through Resend, and it is deleted after 24 months. To have yours deleted sooner, email
+                info@ukviralradar.com.
               </p>
               <p className="mt-2 text-[#64748B]">
                 You have the right to complain to the Information Commissioner&apos;s Office (ico.org.uk)

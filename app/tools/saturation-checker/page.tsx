@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FeedbackCard from "../../FeedbackCard";
 import type { Metadata } from "next";
 import SaturationChecker from "./SaturationChecker";
 import { SITE_URL, jsonLd } from "../../lib/site";
@@ -73,6 +74,14 @@ export default function SaturationCheckerPage() {
 
         <div className="mt-8">
           <SaturationChecker />
+        </div>
+
+        <div className="mt-8">
+          <FeedbackCard
+            page="/tools/saturation-checker"
+            question="Was this checker useful?"
+            prompt="What product were you checking, and what would have made the result more useful?"
+          />
         </div>
 
         <section className="mt-12">

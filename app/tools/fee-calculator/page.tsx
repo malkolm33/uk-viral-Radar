@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FeedbackCard from "../../FeedbackCard";
 import type { Metadata } from "next";
 import FeeCalculator from "./FeeCalculator";
 import { SITE_URL, jsonLd } from "../../lib/site";
@@ -74,6 +75,14 @@ export default function FeeCalculatorPage() {
 
         <div className="mt-8">
           <FeeCalculator />
+        </div>
+
+        <div className="mt-8">
+          <FeedbackCard
+            page="/tools/fee-calculator"
+            question="Was this calculator useful?"
+            prompt="What were you working out, and was anything missing?"
+          />
         </div>
 
         <section className="mt-12">

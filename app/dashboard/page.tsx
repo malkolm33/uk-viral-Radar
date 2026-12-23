@@ -8,6 +8,7 @@ import { getTrial } from "../lib/trial";
 import { ManageSubscriptionButton, StripeSuccessNotice } from "../BillingControls";
 import PayPalCaptureHandler from "../PayPalCaptureHandler";
 import ProductGrid from "../ProductGrid";
+import FeedbackCard from "../FeedbackCard";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { SHOW_EBAY_PRICES } from "../lib/flags";
@@ -259,6 +260,16 @@ export default async function DashboardPage() {
         )}
 
         <ProductGrid products={products} isLoggedIn={isLoggedIn} email={user?.email ?? undefined} canStartTrial={canStartTrial} />
+
+        {isLoggedIn && (
+          <div className="mt-10">
+            <FeedbackCard
+              page="/dashboard"
+              question="Is the daily ranking useful to you?"
+              prompt="What do you sell, and what would make this more useful for you?"
+            />
+          </div>
+        )}
       </div>
     </main>
   );
