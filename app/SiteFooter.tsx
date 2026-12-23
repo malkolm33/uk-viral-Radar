@@ -27,7 +27,7 @@ export default function SiteFooter() {
   const pathname = usePathname() || "/";
   if (pathname === "/" || pathname.startsWith("/admin")) return null;
   return (
-    <footer className="mt-auto border-t border-[#E4E7EC] bg-white">
+    <footer className="site-footer mt-auto border-t border-[#E4E7EC] bg-white">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-6 py-8 sm:px-10">
         <nav aria-label="Site" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-[#64748B]">
           <Link href="/" className="font-medium text-[#0F172A] hover:underline">UK Viral Radar</Link>

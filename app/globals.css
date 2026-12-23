@@ -24,3 +24,10 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* The homepage has its own, fuller footer. This hides the shared footer there
+   even if the script that normally leaves it out has not caught up yet
+   (seen once as two footers, one under the other). */
+body:has(main[data-own-footer]) > footer.site-footer {
+  display: none;
+}

@@ -369,7 +369,7 @@ export default async function LandingPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#F7F8FA]">
+    <main data-own-footer className="min-h-screen bg-[#F7F8FA]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(softwareApplicationSchema) }}
