@@ -1,5 +1,6 @@
 import { createClient } from "../lib/supabase-server";
 import { createAdminClient } from "../lib/supabase-admin";
+import { notifyOwner } from "../lib/owner-notify";
 import { isProRow } from "../lib/paypal-pro";
 import UpgradeButton from "../UpgradeButton";
 import TrialButton from "../TrialButton";
@@ -75,6 +76,19 @@ export default async function DashboardPage() {
   // audit can tell whether trial and paying accounts actually come back.
   if (isLoggedIn) {
     try {
+      // First visit of a newly created account: tell the owner once. Only for
+      // accounts made in the last 3 days, so older accounts returning for the
+      // first time since this record began are not reported as new.
+      const createdAt = user!.created_at ? Date.parse(user!.created_at) : 0;
+      if (createdAt && Date.now() - createdAt < 3 * 24 * 60 * 60 * 1000) {
+        const { count } = await createAdminClient()
+          .from("account_events")
+          .select("user_id", { count: "exact", head: true })
+          .eq("user_id", user!.id);
+        if (count === 0) {
+          await notifyOwner("New account", ["A new account was created and opened the rankings page for the first time.", "See the account list in Supabase (Authentication > Users)."]);
+        }
+      }
       const { error: usageError } = await createAdminClient()
         .from("account_events")
         .upsert([{ user_id: user!.id, event: "dashboard_viewed", day: new Date().toISOString().slice(0, 10) }], { onConflict: "user_id,event,day", ignoreDuplicates: true });

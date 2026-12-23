@@ -1,5 +1,6 @@
 import Link from "next/link";
 import PulseTeaser from "./PulseTeaser";
+import VideoSection from "./VideoSection";
 import StatusIndicator from "./StatusIndicator";
 const WHATSAPP_NUMBER = "447807868447"; // TODO: add your number with country code, no spaces, e.g. 447911123456
 import Testimonials from "./Testimonials";
@@ -490,6 +491,8 @@ export default async function LandingPage() {
         </section>
 
         <PulseTeaser />
+
+        <VideoSection />
 
         <Testimonials />
 
