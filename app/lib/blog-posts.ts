@@ -433,6 +433,71 @@ UK Viral Radar's free view shows three products, and the full ranking is availab
     imageUrl: "/blog-cover/fastest-rising-products-uk-2026-11-24",
     chart: {"label":"Week of 24 Nov 2026","tracked":15,"items":[{"name":"Electric Wine Opener","score":55,"change":20,"search":null,"competition":"MEDIUM","price":null,"rising":true},{"name":"Posture Corrector","score":50,"change":10,"search":37,"competition":"MEDIUM","price":null,"rising":true},{"name":"Magnetic Phone Stand","score":22,"change":12,"search":42,"competition":"HIGH","price":null,"rising":true},{"name":"Portable Ice Maker","score":22,"change":-9,"search":-8,"competition":"HIGH","price":null,"rising":false},{"name":"Smart Water Bottle","score":18,"change":-2,"search":-26,"competition":"MEDIUM","price":null,"rising":false},{"name":"Mini Thermal Printer","score":16,"change":0,"search":null,"competition":"MEDIUM","price":null,"rising":false},{"name":"Resistance Bands","score":15,"change":3,"search":12,"competition":"HIGH","price":null,"rising":true},{"name":"Pet Hair Remover","score":13,"change":-3,"search":14,"competition":"HIGH","price":null,"rising":false},{"name":"LED Strip Lights","score":12,"change":0,"search":-20,"competition":"HIGH","price":null,"rising":false},{"name":"Reusable Water Bottle","score":10,"change":1,"search":6,"competition":"HIGH","price":null,"rising":true},{"name":"Neck Massager","score":9,"change":0,"search":-8,"competition":"HIGH","price":null,"rising":false},{"name":"Portable Blender","score":7,"change":-3,"search":8,"competition":"MEDIUM","price":null,"rising":false}]},
   },
+  {
+    title: "UK Trending Products to Sell: Week of 29 Dec 2026",
+    slug: "uk-fastest-rising-products-week-2026-12-29",
+    excerpt:
+      "Slow Cooker leads on 41/100, but Walking Pad and Posture Corrector are climbing. Compare demand signals with competition before you test.",
+    content: `The Walking Pad and Posture Corrector are the clearest risers among UK products this week, each up 4 points since yesterday to 37 out of 100, and both sit in MEDIUM competition. The Slow Cooker leads the ranking on 41, but its score fell 4 points. Ten of the 12 top-ranked products carry a rising signal, though the scores are modest, so the useful question for sellers is which products pair growing interest with manageable competition.
+
+This report draws on the 39 products UK Viral Radar currently tracks across Beauty, Electronics, Fitness, Home and Kitchen. Scores are daily snapshots, so the weekly picture here is built from the latest daily scores alongside seven-day search growth. A Viral Score is a signal of rising interest, not a promise of sales. It combines Google Trends UK search growth, Wikipedia page-view growth, YouTube video growth, and eBay UK and Etsy competition into a 0 to 100 number. Treat everything below as a prompt for your own research.
+
+## How to read the rising signal this week
+
+A product gets a rising signal when its score went up since yesterday or its UK search interest grew 20% or more over seven days. That is a loose test, and it is why some products with falling scores still carry the flag.
+
+The Slow Cooker is the best example. It ranks first on 41, but its score fell 4 points since yesterday, its trend is marked stable, and YouTube video growth is down 17%. The flag comes from UK search interest, which grew 87% over seven days. That is a strong search number, but it is one signal, not a full picture. Heatless Curlers (39, down 5) and the Heated Clothes Airer (30, down 6) are in a similar position: flagged because of seven-day search growth of 25%, yet slipping on the daily score.
+
+Only five products are marked as trending upward overall: Walking Pad, Posture Corrector, Desk Organizer, Kettlebell and Resistance Bands. Those are the ones where the score itself is moving the right way. The Electric Wine Opener and Portable Blender have no rising signal at all.
+
+## The products gaining ground day on day
+
+The Walking Pad (Fitness) scores 37, up 4. UK search interest is up 61% over seven days, the strongest of the five upward-trending products. YouTube growth is slightly negative at 9%, so the attention is showing up in searches rather than in new video content. Competition is MEDIUM, with 3,918 eBay UK listings and 1,860 Etsy listings.
+
+The Posture Corrector (Fitness) also scores 37, up 4. Its standout figure is YouTube growth of 223%, while search growth is a more modest 13%. A spike in video activity can mean creators are pushing the product before shoppers are searching for it in volume. It could be an early signal or a short burst, and the data cannot tell you which. Competition is MEDIUM, with 7,210 eBay UK listings but only 169 on Etsy.
+
+The Desk Organizer (Home) scores 28, up 5, the largest daily gain in this list. Search growth is 21% and YouTube growth is 43%. However, competition is HIGH: 43,595 eBay UK listings and 122,651 on Etsy. Rising interest in a market that large mostly tells you demand exists, not that a newcomer will get seen.
+
+The Kettlebell (Fitness) scores 24, up 3, with search growth of 21%, Wikipedia growth of 10% and YouTube growth of 21%. These are small but consistent numbers across all three sources. Competition is MEDIUM with 11,308 eBay UK listings and 6,107 on Etsy.
+
+Resistance Bands score 22, up 1. Search interest is flat at minus 1%, and the rising flag rests on that single point of score movement. YouTube growth of 52% is the real story, but with 42,858 eBay UK listings and HIGH competition, it is a crowded space for a weak signal.
+
+## Where competition looks lighter
+
+Competition on our scale is based on total live eBay UK and Etsy listings: LOW is under 2,000, MEDIUM is under 20,000, and HIGH is 20,000 or more.
+
+The Heated Clothes Airer is the only LOW competition product in this week's list. It has 1,791 eBay UK listings and just 3 on Etsy. Search growth is 25%, Wikipedia growth 14% and YouTube growth 13%, so all three sources point the same way.
+
+It also has only 2,594 recent YouTube videos, a small pool next to the hundreds of thousands for several others, so there is little video content around it. Its score is 30, but it fell 6 points since yesterday. The sensible reading is that interest is real but not accelerating right now. If you consider it, check whether demand is seasonal and what postage would cost you, because the data says nothing about size or shipping.
+
+The Mini Thermal Printer (Electronics) is another one to watch. It scores 36, with search growth of 29%, Wikipedia growth of 9% and YouTube growth of 34%, all positive. The score dipped 1 point and the trend is stable. It has 3,081 eBay UK listings and only 47 on Etsy, with MEDIUM competition. The Etsy gap could mean the product suits gadget-focused marketplaces, or that Etsy's craft-oriented audience has not picked it up yet. We cannot tell from this data.
+
+Heatless Curlers (Beauty) have 3,365 eBay UK listings and 374 on Etsy, with MEDIUM competition and YouTube growth of 46%. Across the top 20 eBay listings there are 20 different sellers, which only describes who appears at the top of the results, not how many sellers exist overall. It does suggest the first page is not dominated by one seller.
+
+## Big, established products
+
+The Slow Cooker and Air Fryer are the two Kitchen heavyweights. The Air Fryer scores 27, with seven-day search growth of 45% but YouTube growth of 0% and around 1,000,000 recent YouTube videos. The Slow Cooker has 43,636 eBay UK listings and the Air Fryer 24,982, both HIGH competition. Search interest is climbing for both, but these are mature categories with huge existing supply. For a small seller, the opportunity is more likely in accessories, bundles or a specific angle than in selling the main product head-on.
+
+## Products without a rising signal
+
+The Electric Wine Opener scores 23, with YouTube growth of 106% and Wikipedia growth of 44%, but UK search interest is down 59% over seven days. Falling search with rising video is a mixed message, and we would not read it as a rising product. The Portable Blender, also on 23, has search growth of just 4%, though YouTube growth is 50%. Neither earns the flag, and that is the right call for now.
+
+## What this means for your next product test
+
+First, look for agreement between signals. The Mini Thermal Printer and Kettlebell show positive growth across search, Wikipedia and YouTube, which is a firmer base than a single large figure. Second, weigh demand against competition. The Walking Pad and Posture Corrector combine upward scores with MEDIUM competition, while the Desk Organizer's gain is set against HIGH competition. Third, this report contains no price or margin data, so work out landed cost, postage and marketplace fees yourself before committing to stock.
+
+Check compliance before you list. Electrical items such as a heated clothes airer, walking pad or mini thermal printer must meet UK product safety rules, so confirm the supplier's documentation and markings. A posture corrector should not be marketed with medical or health claims. This is general guidance, not legal advice.
+
+Finally, treat a single day's movement with caution. Scores change daily, and several of this week's flagged products fell as others rose. If a product matters to you, watch it for a few more days and start with a small test batch rather than a large one.
+
+The free view on UK Viral Radar shows three products, and Pro costs £9.99 a month. Check the site for exactly what Pro includes and whether that price includes VAT.`,
+    date: "2026-12-29",
+    category: "Trends",
+    status: "published",
+    publishDate: "2026-12-29",
+    imageUrl: "/blog-cover/uk-fastest-rising-products-week-2026-12-29",
+    chart: {"label":"Week of 29 Dec 2026","tracked":39,"items":[{"name":"Slow Cooker","score":41,"change":-4,"search":87,"competition":"HIGH","price":null,"rising":true},{"name":"Heatless Curlers","score":39,"change":-5,"search":25,"competition":"MEDIUM","price":null,"rising":true},{"name":"Walking Pad","score":37,"change":4,"search":61,"competition":"MEDIUM","price":null,"rising":true},{"name":"Posture Corrector","score":37,"change":4,"search":13,"competition":"MEDIUM","price":null,"rising":true},{"name":"Mini Thermal Printer","score":36,"change":-1,"search":29,"competition":"MEDIUM","price":null,"rising":true},{"name":"Heated Clothes Airer","score":30,"change":-6,"search":25,"competition":"LOW","price":null,"rising":true},{"name":"Desk Organizer","score":28,"change":5,"search":21,"competition":"HIGH","price":null,"rising":true},{"name":"Air Fryer","score":27,"change":-1,"search":45,"competition":"HIGH","price":null,"rising":true},{"name":"Kettlebell","score":24,"change":3,"search":21,"competition":"MEDIUM","price":null,"rising":true},{"name":"Electric Wine Opener","score":23,"change":-1,"search":-59,"competition":"MEDIUM","price":null,"rising":false},{"name":"Portable Blender","score":23,"change":-1,"search":4,"competition":"MEDIUM","price":null,"rising":false},{"name":"Resistance Bands","score":22,"change":1,"search":-1,"competition":"HIGH","price":null,"rising":true}]},
+  },
 ];
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
