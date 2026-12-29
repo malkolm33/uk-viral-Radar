@@ -433,6 +433,69 @@ UK Viral Radar's free view shows three products, and the full ranking is availab
     imageUrl: "/blog-cover/fastest-rising-products-uk-2026-11-24",
     chart: {"label":"Week of 24 Nov 2026","tracked":15,"items":[{"name":"Electric Wine Opener","score":55,"change":20,"search":null,"competition":"MEDIUM","price":null,"rising":true},{"name":"Posture Corrector","score":50,"change":10,"search":37,"competition":"MEDIUM","price":null,"rising":true},{"name":"Magnetic Phone Stand","score":22,"change":12,"search":42,"competition":"HIGH","price":null,"rising":true},{"name":"Portable Ice Maker","score":22,"change":-9,"search":-8,"competition":"HIGH","price":null,"rising":false},{"name":"Smart Water Bottle","score":18,"change":-2,"search":-26,"competition":"MEDIUM","price":null,"rising":false},{"name":"Mini Thermal Printer","score":16,"change":0,"search":null,"competition":"MEDIUM","price":null,"rising":false},{"name":"Resistance Bands","score":15,"change":3,"search":12,"competition":"HIGH","price":null,"rising":true},{"name":"Pet Hair Remover","score":13,"change":-3,"search":14,"competition":"HIGH","price":null,"rising":false},{"name":"LED Strip Lights","score":12,"change":0,"search":-20,"competition":"HIGH","price":null,"rising":false},{"name":"Reusable Water Bottle","score":10,"change":1,"search":6,"competition":"HIGH","price":null,"rising":true},{"name":"Neck Massager","score":9,"change":0,"search":-8,"competition":"HIGH","price":null,"rising":false},{"name":"Portable Blender","score":7,"change":-3,"search":8,"competition":"MEDIUM","price":null,"rising":false}]},
   },
+  {
+    title: "UK Trending Products This Week: Heated Clothes Airer Leads",
+    slug: "uk-rising-products-weekly-2026-12-22",
+    excerpt:
+      "UK dropshipping and eBay sellers: 5 of 12 products show a rising signal, led by the Heated Clothes Airer on a Viral Score of 35.",
+    content: `Five of the 12 products we are showing this week carry a rising signal in the UK, and the Heated Clothes Airer leads the board with a Viral Score of 35, up 4 points since yesterday. It is also the only one of the five in the LOW competition band. The rest of the rising group is a mixed bag, so the useful question for a seller is which signals sit behind each score.
+
+This report is written for UK dropshippers and eBay and Etsy sellers who want an early read on product interest. It draws on the 39 products UK Viral Radar currently tracks across Beauty, Electronics, Fitness, Home and Kitchen, and the top 12 are covered below. A Viral Score is a signal of rising interest, not a forecast of sales. The data is for information only and is not financial or buying advice.
+
+## How to read the rising signal
+
+A product gets a rising signal when its score rose since yesterday, or when its UK search interest grew 20% or more over 7 days. This week, none of the five rising products met the search test. Every one of them is flagged because its score ticked up day on day. That makes this a week of small movements rather than breakout spikes, and the supporting numbers matter more than the label.
+
+Competition is banded separately. We use total live eBay UK and Etsy listings: LOW is under 2,000, MEDIUM is under 20,000 and HIGH is 20,000 or more. It measures how crowded the listings are, not how profitable a product is.
+
+## The Heated Clothes Airer: strong video growth, thin supply
+
+The Heated Clothes Airer (Home) is rank 1 with a score of 35 and a rise of 4. Its standout number is YouTube growth of 448%, with 3,627 recent videos. That is a fairly small video base, which probably helps explain why the percentage is so large, because growth from a small base can look dramatic.
+
+The other signals are less exciting. UK search growth over 7 days is -7% and Wikipedia page-view growth is -4%. So the rise comes from video activity rather than from more people searching. One possible reading is that interest is building through reviews and demonstrations before search demand follows. Another is that this is a short burst of video that fades. The data cannot tell us which.
+
+The supply side is the attraction. There are 1,792 eBay UK listings and 3 on Etsy, which puts competition in the LOW band. In the top 20 eBay listings there are 16 unique sellers, but that figure only describes those top 20 results and says nothing about total sellers or saturation.
+
+If you want to look at this one more closely, sensible checks include delivery cost and size, returns on an electrical item, and whether your supplier meets UK safety and plug requirements. Those are matters for your own due diligence, and nothing in our data covers them.
+
+## Heatless Curlers: the broadest signal mix
+
+Heatless Curlers (Beauty) sit at rank 7 with a score of 22 and a rise of 6. This is the most balanced rising product on the board: search growth of 8%, Wikipedia growth of 22% and YouTube growth of -3%. Interest is growing in searches and reference traffic, while video activity has cooled slightly, with 62,703 recent videos already in the system.
+
+That pattern may point to a product many shoppers already know, with interest still edging up, though the data does not prove it. The competition band is MEDIUM, with 3,128 eBay UK listings and 376 on Etsy. With that many listings live, differentiation through bundles, colours or packaging could matter more than simply being the cheapest listing.
+
+## Milk Frother and Skipping Rope: established products, small upticks
+
+The Milk Frother (Kitchen) is rank 8 with a score of 20, up 3. Search growth is 3%, Wikipedia growth 6% and YouTube growth 36%, with 107,182 recent videos. Competition is HIGH, with 21,719 eBay UK listings and 293 on Etsy. This looks like a well-established product with modest growth. The rising label here reflects a small daily gain rather than a new trend, and a new seller would be entering a crowded listing field.
+
+The Skipping Rope (Fitness) is rank 9 with a score of 19, up 2. Search growth is -5%, Wikipedia growth is 23% and YouTube growth is 32%, with 85,997 recent videos. Competition is MEDIUM, with 12,481 eBay UK listings and 725 on Etsy. The Wikipedia figure is the most notable, but search growth is slightly negative, so we would treat this as a modest signal at best.
+
+## Portable Ice Maker: the biggest daily jump, with conflicting signals
+
+The Portable Ice Maker (Kitchen) has the largest one-day score gain of the five, up 8 to a score of 16 at rank 11. Look closer, though. Wikipedia growth is 104%, but YouTube growth is -42% and search growth is just 1%. One signal is very strong while another is clearly falling.
+
+A Wikipedia jump like this might come from a news story or a burst of curiosity rather than buying intent, but that is only a possibility. The product is also in the HIGH competition band, with 29,179 eBay UK listings and 1,891 on Etsy, and 162,580 recent videos, the most of any product here. Our reading is cautious: a large score change on conflicting data is something to watch for a few more days, not something to act on immediately.
+
+## Products that are not rising
+
+Seven of the 12 do not have a rising signal, and some of them score higher than most of the rising group. The Electric Wine Opener scores 33 but fell 12 points since yesterday, and the Posture Corrector scores 29, down 4. Both have strong YouTube growth (218% and 282%) but search growth of -14% and -12%. Hair Claw Clips (27) have search growth of -16% and the heaviest competition on the board, with 66,371 eBay UK listings and 27,480 on Etsy.
+
+The Portable Blender (24) fell 8 points despite 14% search growth, the best search figure among the non-rising products, though still short of the 20% threshold. The Mini Thermal Printer (26), Resistance Bands (18) and Foam Roller (15) are all stable. Resistance Bands are HIGH competition with 41,593 eBay UK listings and 2,818 on Etsy.
+
+## What this means for your next listing
+
+The main lesson this week is that a high score and a rising signal are not the same thing, and neither tells you whether a product will sell. The Heated Clothes Airer offers the strongest combination of signals this week: a rising score, a LOW competition band and very strong video growth. It is one to look at more closely. Its search interest is slightly down, though, so if you explore it, a small test order or a listing-first approach is a lower-risk way to learn than a large purchase.
+
+For the MEDIUM and HIGH products, ask whether you have a reason to stand out, such as better bundles, clearer photography or faster delivery. Competition bands describe how many listings exist, and your margin still depends on your own costs, which this report does not cover.
+
+Scores are compared with the previous day, so check UK Viral Radar for the latest figures. The free view shows 3 products, and Pro costs £9.99 a month.`,
+    date: "2026-12-22",
+    category: "Trends",
+    status: "published",
+    publishDate: "2026-12-22",
+    imageUrl: "/blog-cover/uk-rising-products-weekly-2026-12-22",
+    chart: {"label":"Week of 22 Dec 2026","tracked":39,"items":[{"name":"Heated Clothes Airer","score":35,"change":4,"search":-7,"competition":"LOW","price":null,"rising":true},{"name":"Electric Wine Opener","score":33,"change":-12,"search":-14,"competition":"MEDIUM","price":null,"rising":false},{"name":"Posture Corrector","score":29,"change":-4,"search":-12,"competition":"MEDIUM","price":null,"rising":false},{"name":"Hair Claw Clips","score":27,"change":-1,"search":-16,"competition":"HIGH","price":null,"rising":false},{"name":"Mini Thermal Printer","score":26,"change":-3,"search":0,"competition":"MEDIUM","price":null,"rising":false},{"name":"Portable Blender","score":24,"change":-8,"search":14,"competition":"MEDIUM","price":null,"rising":false},{"name":"Heatless Curlers","score":22,"change":6,"search":8,"competition":"MEDIUM","price":null,"rising":true},{"name":"Milk Frother","score":20,"change":3,"search":3,"competition":"HIGH","price":null,"rising":true},{"name":"Skipping Rope","score":19,"change":2,"search":-5,"competition":"MEDIUM","price":null,"rising":true},{"name":"Resistance Bands","score":18,"change":0,"search":2,"competition":"HIGH","price":null,"rising":false},{"name":"Portable Ice Maker","score":16,"change":8,"search":1,"competition":"HIGH","price":null,"rising":true},{"name":"Foam Roller","score":15,"change":-1,"search":-2,"competition":"MEDIUM","price":null,"rising":false}]},
+  },
 ];
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
